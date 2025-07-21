@@ -1,0 +1,3377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Portfolio</title>
+  <!-- External Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.4/Draggable.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/10.6.4/math.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    /* CSS Variables for Theming */
+    :root {
+      --bg-color: linear-gradient(135deg, #8b5cf6, #d8b4fe);
+      --text-color: #1f2937;
+      --card-bg: rgba(255, 255, 255, 0.9);
+      --button-bg: #8b5cf6;
+      --button-hover-bg: #7c3aed;
+      --input-bg: #f5f3ff;
+      --input-border: #a78bfa;
+      --text-gray-600: #4b5563;
+      --text-purple-700: #9c4221; /* Adjusted for better contrast on light mode */
+      --purple-600: #8b5cf6;
+      --gray-200: #e5e7eb;
+      --gray-700: #374151;
+      --gray-100: #f3f4f6;
+      --gray-800: #1f2937;
+      --blue-600: #2563eb;
+    }
+    .dark {
+      --bg-color: linear-gradient(135deg, #4c1d95, #7c3aed);
+      --text-color: #e2e8f0;
+      --card-bg: rgba(30, 41, 59, 0.9);
+      --input-bg: #4b5563;
+      --input-border: #6b7280;
+      --text-gray-600: #d1d5db;
+      --text-purple-700: #a78bfa;
+      --purple-600: #7c3aed;
+      --gray-200: #4b5563;
+      --gray-700: #d1d5db;
+      --gray-100: #374151;
+      --gray-800: #e2e8f0;
+      --blue-600: #60a5fa;
+    }
+    .sepia {
+      --bg-color: linear-gradient(135deg, #6b5b4e, #c0a88e);
+      --text-color: #4f3a2c;
+      --card-bg: rgba(255, 250, 240, 0.9);
+      --button-bg: #8c7663;
+      --button-hover-bg: #7a6652;
+      --input-bg: #f0e6d6;
+      --input-border: #d2c0b0;
+      --text-gray-600: #7f6e60;
+      --text-purple-700: #8c7663;
+      --purple-600: #8c7663;
+      --gray-200: #e0d8c7;
+      --gray-700: #7f6e60;
+      --gray-100: #f0e6d6;
+      --gray-800: #4f3a2c;
+      --blue-600: #5a4a3c;
+    }
+
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      background: var(--bg-color);
+      color: var(--text-color);
+      min-height: 10vh; /* Changed from 100vh to 10vh for better responsiveness */
+      transition: background 0.5s ease, color 0.5s ease; /* Smooth theme transition */
+    }
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      color: white;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    /* Card Styles */
+    .project-card, .login-container, .todo-item, .recipe-maker, .calculator, .attendance-tracker, .song-recommender, .todo-list, .diet-planner, .custom-project, .about-me, .details-card, .contact-form, .ai-chat-section, .project-details, .modal-content {
+      background: var(--card-bg);
+      border-radius: 10px;
+      padding: 1rem;
+      margin: 0.5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      transition: transform 0.2s, background 0.5s ease, color 0.5s ease;
+    }
+    .project-card {
+      max-width: 200px;
+      cursor: pointer;
+      /* Enhanced hover effect */
+      transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+    }
+    .project-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); /* More pronounced shadow on hover */
+    }
+    /* Button Styles */
+    button {
+      background: var(--button-bg);
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      margin: 0.25rem;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: var(--button-hover-bg);
+    }
+    .button-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    /* Input/Textarea/Select Styles */
+    input, textarea, select {
+      border: 1px solid var(--input-border);
+      border-radius: 5px;
+      padding: 0.5rem;
+      width: 100%;
+      background: var(--input-bg);
+      color: var(--text-color);
+      transition: background 0.5s ease, border-color 0.5s ease, color 0.5s ease, box-shadow 0.2s ease; /* Added box-shadow for focus */
+    }
+    input:focus, textarea:focus, select:focus {
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.5); /* Purple glow on focus */
+        border-color: var(--button-bg);
+    }
+
+    /* Layouts */
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+    }
+    /* Specific Component Styles */
+    .todo-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.5rem 0;
+      padding: 0.75rem; /* Added padding */
+      border-radius: 8px; /* Added border-radius */
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); /* Added subtle shadow */
+      transition: transform 0.2s, background 0.5s ease, color 0.5s ease, box-shadow 0.2s;
+    }
+    .todo-item.priority-high { border-left: 4px solid #dc2626; }
+    .todo-item.priority-medium { border-left: 4px solid #f59e0b; }
+    .todo-item.priority-low { border-left: 4px solid #10b981; }
+    .todo-item.completed { text-decoration: line-through; opacity: 0.7; background-color: var(--gray-100); } /* Added background for completed */
+    /* Modals are hidden by default using the 'hidden' class */
+    .modal.hidden {
+      display: none;
+    }
+    /* Ensure modal is flex when active, overriding .hidden */
+    .modal.active {
+        display: flex;
+    }
+
+    .calculator select {
+      margin-bottom: 0.5rem;
+    }
+    .chart-container { max-width: 100%; height: 300px; }
+    audio { width: 100%; margin: 0.5rem 0; }
+    .pagination { display: flex; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+    .day-card { background: var(--card-bg); border-radius: 8px; padding: 1rem; }
+    .meal-card { background: var(--input-bg); margin-bottom: 0.5rem; padding: 0.75rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); } /* Uses input-bg for consistency */
+    .matrix-grid { display: grid; gap: 0.5rem; }
+    .matrix-input { text-align: center; }
+
+    /* Calculator Specific Styles */
+    .calculator-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+        margin-top: 1rem;
+    }
+    .calculator-grid button {
+        padding: 15px;
+        font-size: 1.2em;
+        background-color: var(--gray-200);
+        color: var(--text-color);
+        border-radius: 8px;
+        transition: background-color 0.2s ease;
+    }
+    .calculator-grid button:hover {
+        background-color: var(--input-border);
+    }
+    .calculator-grid .operator {
+        background-color: var(--button-bg);
+        color: white;
+    }
+    .calculator-grid .operator:hover {
+        background-color: var(--button-hover-bg);
+    }
+    .calculator-grid .equals {
+        grid-column: span 2;
+        background-color: #10b981; /* Green for equals */
+        color: white;
+    }
+    .calculator-grid .equals:hover {
+        background-color: #059669;
+    }
+    .calculator-grid .clear {
+        background-color: #ef4444; /* Red for clear */
+        color: white;
+    }
+    .calculator-grid .clear:hover {
+        background-color: #dc2626;
+    }
+    .calculator-display {
+        background-color: var(--input-bg);
+        border: 1px solid var(--input-border);
+        border-radius: 5px;
+        padding: 10px;
+        font-size: 1.8em;
+        text-align: right;
+        margin-bottom: 1rem;
+        min-height: 2.5em; /* Ensure consistent height */
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        overflow-x: auto; /* Allow horizontal scrolling for long numbers */
+    }
+
+    /* Modal Styles */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      opacity: 0; /* Start hidden for GSAP animation */
+      pointer-events: none; /* Disable interaction when hidden */
+    }
+    .modal.active { /* Class added by JS when modal is open */
+        opacity: 1;
+        pointer-events: auto;
+    }
+    .modal-content {
+      padding: 2rem;
+      max-width: 500px;
+      width: 90%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transform: translateY(50px) scale(0.9); /* Start position for GSAP animation */
+    }
+    .modal-content h2 {
+      margin-bottom: 1rem;
+    }
+    .modal-content .button-group {
+      margin-top: 1.5rem;
+      justify-content: flex-end; /* Align buttons to the right */
+    }
+    .modal-content input, .modal-content textarea, .modal-content select {
+      margin-bottom: 1rem;
+    }
+
+    /* My Details / About Me Section Styling */
+    .about-me-section {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 2rem;
+        background: var(--card-bg); /* Use card background for consistency */
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        color: var(--text-color);
+        transition: background 0.5s ease, color 0.5s ease;
+    }
+    .about-me-section h2, .about-me-section h3, .about-me-section h4 {
+        color: var(--text-purple-700);
+    }
+    .about-me-section .section-title {
+        text-align: center;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        color: var(--purple-600);
+    }
+    .about-me-section .profile-header {
+        text-align: center;
+        margin-bottom: 2rem;
+    }
+    .about-me-section .profile-header h3 {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+    }
+    .about-me-section .profile-header p {
+        font-size: 1.1rem;
+        color: var(--text-gray-600);
+    }
+    .about-me-section .content-block {
+        margin-bottom: 2rem;
+        padding-bottom: 1.5rem;
+        border-bottom: 1px solid var(--input-border);
+    }
+    .about-me-section .content-block:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+    .about-me-section .content-block h4 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+    .about-me-section .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+    }
+    .about-me-section .skill-tag {
+        background-color: var(--purple-600);
+        color: white;
+        padding: 0.4rem 0.8rem;
+        border-radius: 20px;
+        font-size: 0.9em;
+    }
+    .about-me-section .experience-item, .about-me-section .education-item {
+        margin-bottom: 1rem;
+    }
+    .about-me-section .experience-item h5, .about-me-section .education-item h5 {
+        font-size: 1.2rem;
+        font-weight: bold;
+        margin-bottom: 0.2rem;
+    }
+    .about-me-section .experience-item p, .about-me-section .education-item p {
+        color: var(--text-gray-600);
+        font-size: 0.95rem;
+    }
+    .about-me-section .contact-info {
+        text-align: center;
+        margin-top: 2rem;
+    }
+    .about-me-section .contact-info ul {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    .about-me-section .contact-info a {
+        color: var(--purple-600);
+        text-decoration: none;
+    }
+    .about-me-section .contact-info a:hover {
+        text-decoration: underline;
+    }
+
+
+    /* Tailwind-like utility classes (simplified) */
+    .max-w-2xl { max-width: 42rem; }
+    .max-w-4xl { max-width: 56rem; }
+    .max-w-6xl { max-width: 72rem; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-lg { max-width: 32rem; }
+    .max-w-sm { max-width: 24rem; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .p-6 { padding: 1.5rem; }
+    .p-8 { padding: 2rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05); }
+    .text-center { text-align: center; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-4 { margin-bottom: 1rem; }
+    .mb-6 { margin-bottom: 1.5rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-4 { margin-top: 1rem; }
+    .text-xl { font-size: 1.25rem; }
+    .text-2xl { font-size: 1.5rem; }
+    .text-3xl { font-size: 1.875rem; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .text-sm { font-size: 0.875rem; }
+    .text-xs { font-size: 0.75rem; }
+    .text-lg { font-size: 1.125rem; }
+    .text-gray-500 { color: #6b7280; }
+    .text-gray-600 { color: var(--text-gray-600); }
+    .text-gray-700 { color: var(--gray-700); }
+    .text-red-500 { color: #ef4444; }
+    .text-white { color: white; }
+    .text-purple-600 { color: var(--purple-600); }
+    .text-purple-700 { color: var(--text-purple-700); }
+    .hover\:underline:hover { text-decoration: underline; }
+    .list-none { list-style: none; }
+    .list-disc { list-style: disc; }
+    .list-inside { list-style-position: inside; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 1rem; }
+    .flex { display: flex; }
+    .justify-center { justify-content: center; }
+    .items-center { align-items: center; }
+    .flex-wrap { flex-wrap: wrap; }
+    .w-full { width: 100%; }
+    .h-auto { height: auto; }
+    .block { display: block; }
+    .cursor-pointer { cursor: pointer; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .bg-black { background-color: black; }
+    .bg-opacity-50 { background-color: rgba(0, 0, 0, 0.5); }
+  </style>
+</head>
+<body>
+  <!-- Initial loading message - will be replaced by content -->
+  <div id="loading-message" style="text-align: center; padding-top: 50px; font-size: 24px;">Loading your portfolio...</div>
+
+  <header id="main-header">
+    <nav>
+      <h1>My Portfolio</h1>
+      <div class="button-group">
+        <button id="addProjectBtn" onclick="animateButtonClick(this); handleAddProjectClick();">Add Project</button>
+        <button id="themeToggle" onclick="animateButtonClick(this); handleThemeToggle();">🌙</button>
+        <button onclick="animateButtonClick(this); clearAllLocalStorageData();">Clear All Data</button>
+        <button onclick="animateButtonClick(this); localStorage.removeItem('user'); window.location.href='index.html';">Logout</button>
+      </div>
+    </nav>
+  </header>
+  <main id="main-content-area">
+    <!-- Content will be loaded here by JavaScript -->
+  </main>
+
+  <!-- Add Project Modal -->
+  <div id="addProjectModal" class="hidden modal">
+    <div class="modal-content">
+      <h2 class="text-xl font-semibold mb-4">Add New Project</h2>
+      <input type="text" id="projectName" placeholder="Project Name" class="mb-3">
+      <textarea id="projectDescription" placeholder="Description" class="mb-3"></textarea>
+      <div class="button-group">
+        <button onclick="saveProject(this);">Save</button>
+        <button onclick="closeModal('addProjectModal', this);">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add/Edit Meal Modal for Diet Planner -->
+  <div id="mealModal" class="hidden modal">
+    <div class="modal-content">
+      <h2 class="text-xl font-semibold mb-4" id="mealModalTitle">Add Meal</h2>
+      <input type="text" id="mealNameInput" placeholder="Meal Name" class="mb-3">
+      <input type="number" id="mealCaloriesInput" placeholder="Calories (kcal)" class="mb-3">
+      <input type="number" id="mealProteinInput" placeholder="Protein (g)" class="mb-3">
+      <select id="mealTypeInput" class="mb-3" onchange="animateButtonClick(this);">
+        <option value="Breakfast">Breakfast</option>
+        <option value="Lunch">Lunch</option>
+        <option value="Dinner">Dinner</option>
+        <option value="Snack">Snack</option>
+      </select>
+      <div class="button-group">
+        <button id="saveMealBtn" onclick="saveMeal(this);">Save</button>
+        <button onclick="closeModal('mealModal', this);">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Meals Modal for Diet Planner -->
+  <div id="copyMealsModal" class="hidden modal">
+    <div class="modal-content">
+      <h2 class="text-xl font-semibold mb-4">Copy Meals</h2>
+      <label for="copyFromDay" class="block mb-2">Copy From Day:</label>
+      <select id="copyFromDay" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+        <option value="">--Select Day--</option>
+      </select>
+      <label for="copyToDay" class="block mb-2">Copy To Day:</label>
+      <select id="copyToDay" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+        <option value="">--Select Day--</option>
+      </select>
+      <div class="button-group">
+        <button onclick="performCopyMeals(this);">Copy</button>
+        <button onclick="closeModal('copyMealsModal', this);">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="text-center py-4">© 2025 My Portfolio</footer>
+
+  <script>
+    // Theme Management
+    const themes = ['light', 'dark', 'sepia'];
+    let currentThemeIndex = 0;
+
+    function applyTheme(theme) {
+      document.body.className = theme;
+      localStorage.setItem('theme', theme);
+      const themeToggleBtn = document.getElementById('themeToggle');
+      if (themeToggleBtn) {
+        themeToggleBtn.textContent = theme === 'light' ? '🌙' : theme === 'dark' ? '☀️' : '📚';
+      }
+    }
+
+    // Initialize portfolio after all HTML and resources are loaded
+    // Using DOMContentLoaded for more reliable script execution after DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      console.log('DOMContentLoaded fired. Initializing portfolio...');
+      
+      // Animate header on load
+      gsap.from("#main-header", { y: -100, opacity: 0, duration: 0.8, ease: "power3.out" });
+
+      // Ensure modals are hidden immediately on load
+      // Using classList.add('hidden') which maps to display: none in CSS
+      const addProjectModal = document.getElementById('addProjectModal');
+      if (addProjectModal) {
+        addProjectModal.classList.add('hidden');
+        addProjectModal.classList.remove('active'); // Ensure active is not present
+      }
+      const mealModal = document.getElementById('mealModal');
+      if (mealModal) {
+        mealModal.classList.add('hidden');
+        mealModal.classList.remove('active');
+      }
+      const copyMealsModal = document.getElementById('copyMealsModal');
+      if (copyMealsModal) {
+        copyMealsModal.classList.add('hidden');
+        copyMealsModal.classList.remove('active');
+      }
+
+      // Apply saved theme
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      currentThemeIndex = themes.indexOf(savedTheme);
+      applyTheme(savedTheme);
+
+      // Hide loading message and show projects
+      const loadingMessage = document.getElementById('loading-message');
+      if (loadingMessage) {
+        loadingMessage.style.display = 'none';
+      } else {
+        console.warn('Loading message element not found.');
+      }
+      
+      // Call showProjects to render the main content
+      showProjects(); 
+    });
+
+    function handleThemeToggle() {
+      console.log('handleThemeToggle called');
+      currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+      applyTheme(themes[currentThemeIndex]);
+      // The button animation is now handled directly in the HTML onclick
+    }
+
+    function handleAddProjectClick() {
+      console.log('handleAddProjectClick called');
+      const addProjectModal = document.getElementById('addProjectModal');
+      if (addProjectModal) {
+        // Ensure inputs are clear for new project
+        document.getElementById('projectName').value = '';
+        document.getElementById('projectDescription').value = '';
+        // Reset save button to 'Add Task' mode
+        document.querySelector('#addProjectModal button[onclick*="saveProject"]').setAttribute('onclick', `saveProject(this);`);
+
+        addProjectModal.classList.remove('hidden');
+        addProjectModal.classList.add('active'); // Add active class for GSAP and display: flex
+        gsap.fromTo(addProjectModal, { opacity: 0, scale: 0.9, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+      } else {
+        console.error('Add Project Modal not found!');
+      }
+    }
+
+    function clearAllLocalStorageData() {
+        console.log('clearAllLocalStorageData called');
+        if (confirm('Are you sure you want to clear ALL your saved projects, diet plans, todo lists, and calculator history? This action cannot be undone.')) {
+            localStorage.clear();
+            alert('All data cleared! The page will now reload.');
+            window.location.reload(); // Reload to reflect changes
+        }
+    }
+
+    // Utility functions
+    function sanitizeInput(input) {
+      const div = document.createElement('div');
+      div.textContent = input;
+      return div.innerHTML;
+    }
+
+    function showError(message, containerClass) {
+      console.log('showError called for:', containerClass, 'message:', message);
+      const targetElement = document.querySelector(`.${containerClass}`);
+      if (!targetElement) {
+        console.error('Error: Target container for error message not found:', containerClass);
+        return;
+      }
+      // Remove existing error messages to prevent stacking
+      const existingError = targetElement.querySelector('.temp-error-message');
+      if (existingError) {
+          gsap.to(existingError, { opacity: 0, y: -10, duration: 0.3, onComplete: () => existingError.remove() });
+      }
+
+      const errorDiv = document.createElement('div');
+      errorDiv.className = 'text-red-500 text-sm mt-2 text-center temp-error-message'; // Added a class for easy removal
+      errorDiv.textContent = message;
+      errorDiv.style.opacity = 0; // Start hidden for animation
+      errorDiv.style.transform = 'translateY(10px)'; // Start slightly below
+      targetElement.appendChild(errorDiv);
+
+      gsap.to(errorDiv, { opacity: 1, y: 0, duration: 0.3 });
+      setTimeout(() => {
+        gsap.to(errorDiv, { opacity: 0, y: -10, duration: 0.3, onComplete: () => errorDiv.remove() });
+      }, 3000);
+    }
+
+    // Generic button click animation
+    function animateButtonClick(buttonElement) {
+        if (buttonElement) {
+            gsap.to(buttonElement, {
+                scale: 0.95,
+                duration: 0.1,
+                yoyo: true,
+                repeat: 1,
+                ease: "power1.inOut"
+            });
+        }
+    }
+
+    // General Modal Close Function
+    function closeModal(modalId, buttonElement = null) {
+        console.log('closeModal called for:', modalId);
+        if (buttonElement) animateButtonClick(buttonElement);
+
+        const modal = document.getElementById(modalId);
+        if (modal) {
+            gsap.to(modal, { opacity: 0, scale: 0.9, y: 50, duration: 0.5, ease: "power3.in", onComplete: () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('active'); // Remove active class to hide with display: none
+            }});
+        } else {
+            console.error(`Modal with ID "${modalId}" not found.`);
+        }
+        // Reset specific modal inputs if applicable
+        if (modalId === 'addProjectModal') {
+            const projectName = document.getElementById('projectName');
+            const projectDescription = document.getElementById('projectDescription');
+            const saveProjectBtn = document.querySelector('#addProjectModal button[onclick*="saveProject"]');
+            if (projectName) projectName.value = '';
+            if (projectDescription) projectDescription.value = '';
+            if (saveProjectBtn) saveProjectBtn.setAttribute('onclick', `saveProject(this);`); // Reset to default save for new
+        } else if (modalId === 'mealModal') {
+            const mealNameInput = document.getElementById('mealNameInput');
+            const mealCaloriesInput = document.getElementById('mealCaloriesInput');
+            const mealProteinInput = document.getElementById('mealProteinInput');
+            const mealTypeInput = document.getElementById('mealTypeInput');
+            const saveMealBtn = document.getElementById('saveMealBtn');
+            const mealModalTitle = document.getElementById('mealModalTitle');
+
+            if (mealNameInput) mealNameInput.value = '';
+            if (mealCaloriesInput) mealCaloriesInput.value = '';
+            if (mealProteinInput) mealProteinInput.value = '';
+            if (mealTypeInput) mealTypeInput.value = 'Breakfast'; // Reset to default
+            if (saveMealBtn) saveMealBtn.onclick = () => saveMeal(saveMealBtn); // Reset to default save for new
+            if (mealModalTitle) mealModalTitle.textContent = 'Add Meal'; // Reset title
+        } else if (modalId === 'copyMealsModal') {
+            const copyFromDay = document.getElementById('copyFromDay');
+            const copyToDay = document.getElementById('copyToDay');
+            if (copyFromDay) copyFromDay.value = '';
+            if (copyToDay) copyToDay.value = '';
+        }
+    }
+
+    // My Details / About Me Page
+    function showAboutMe() {
+        console.log('showAboutMe called');
+        const mainContent = document.getElementById('main-content-area');
+        if (!mainContent) {
+            console.error('Main content area not found in showAboutMe!');
+            return;
+        }
+        mainContent.innerHTML = `
+            <section class="max-w-4xl mx-auto p-6 about-me-section">
+                <h2 class="section-title">My Profile</h2>
+                <div class="profile-header">
+                    <h3>S Mohathasham Musaib</h3>
+                    <p>Aspiring Full Stack Web Developer | BCA Student</p>
+                </div>
+
+                <div class="content-block">
+                    <h4>About Me 🧑‍💻</h4>
+                    <p class="text-lg text-gray-700">
+                        I’m a passionate BCA student with a growing interest in full-stack web development and AI-based solutions. I thrive on building creative and functional web projects, from portfolio websites to smart digital tools.
+                        Currently focused on learning modern web technologies, I enjoy experimenting with HTML, CSS, JavaScript, and React. I’m also exploring the world of AI and automation to integrate intelligent features into my projects.
+                        I believe in continuous learning and hands-on practice. I’m especially interested in building real-world applications, working on open-source projects, and collaborating with others to solve meaningful challenges.
+                    </p>
+                </div>
+
+                <div class="content-block">
+                    <h4>Skills 💡</h4>
+                    <div class="skills-list">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">C (Basics)</span>
+                        <span class="skill-tag">Python (Learning)</span>
+                        <span class="skill-tag">React.js (Learning)</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Node.js (Basics)</span>
+                        <span class="skill-tag">Express.js (Learning)</span>
+                        <span class="skill-tag">MongoDB (Basics)</span>
+                        <span class="skill-tag">MySQL (Learning)</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">VS Code</span>
+                        <span class="skill-tag">Figma (UI Practice)</span>
+                        <span class="skill-tag">Canva</span>
+                        <span class="skill-tag">Netlify</span>
+                        <span class="skill-tag">GitHub Pages</span>
+                        <span class="skill-tag">ChatGPT</span>
+                        <span class="skill-tag">Grok AI</span>
+                        <span class="skill-tag">Problem Solving</span>
+                        <span class="skill-tag">Team Collaboration</span>
+                        <span class="skill-tag">Quick Learner</span>
+                        <span class="skill-tag">Time Management</span>
+                        <span class="skill-tag">Communication</span>
+                        <span class="skill-tag">Adaptability</span>
+                        <span class="skill-tag">Goal-Oriented</span>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h4>Experience 💼</h4>
+                    <div class="experience-item">
+                        <h5>Web Developer Intern (Self-Initiated & Freelance Projects)</h5>
+                        <p>2024 – Present | Madanapalle, Andhra Pradesh</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm mt-1">
+                            <li>Created and deployed a responsive portfolio website using HTML, CSS, and JavaScript.</li>
+                            <li>Building an AI-based diet planner app as a personal project.</li>
+                            <li>Used Git and GitHub for version control and project backup.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="content-block">
+                    <h4>Education 🎓</h4>
+                    <div class="education-item">
+                        <h5>Bachelor of Computer Applications (BCA)</h5>
+                        <p>MCV Degree college, Punganur</p>
+                        <p>2024 – Present</p>
+                        <ul class="list-disc list-inside text-gray-700 text-sm mt-1">
+                            <li>Relevant Coursework: Web Development, Programming in C, DBMS, Operating Systems, Computer Networks.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="contact-info">
+                    <h4>Contact & Socials ✉️</h4>
+                    <ul class="list-none space-y-2">
+                        <li><span class="font-semibold">Email:</span> <a href="mailto:sm5146279@gmail.com" class="hover:underline">sm5146279@gmail.com</a></li>
+                        <li><span class="font-semibold">Phone:</span> <a href="tel:+918309883312" class="hover:underline">+91-8309883312</a></li>
+                        <li><span class="font-semibold">Website:</span> <a href="https://musaibcode.github.io/portfolio" target="_blank" class="hover:underline">https://musaibcode.github.io/portfolio</a></li>
+                    </ul>
+                    <ul class="list-none flex justify-center space-x-4 mt-2">
+                        <li><a href="https://linkedin.com/in/musaibcode" target="_blank" class="hover:underline">LinkedIn</a></li>
+                        <li><a href="https://github.com/musaibcode" target="_blank" class="hover:underline">GitHub</a></li>
+                        <li><a href="https://twitter.com/mohathasha58850" target="_blank" class="hover:underline">Twitter</a></li>
+                    </ul>
+                </div>
+                <div class="button-group mt-4">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        gsap.from('.about-me-section', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+        gsap.from('.about-me-section .content-block', { opacity: 0, y: 20, duration: 0.5, stagger: 0.1, delay: 0.2, ease: "power2.out" });
+    }
+
+    // Main Page & Projects
+    function showProjects() {
+      console.log('showProjects called');
+      const mainContent = document.getElementById('main-content-area');
+      if (!mainContent) {
+        console.error('Error: Main content area not found in showProjects!');
+        return;
+      }
+
+      // First, render the main structure including the project grid container
+      mainContent.innerHTML = `
+        <section class="max-w-4xl mx-auto p-6 about-me-section">
+            <h2 class="section-title">My Profile</h2>
+            <div class="profile-header">
+                <h3>S Mohathasham Musaib</h3>
+                <p>Aspiring Full Stack Web Developer | BCA Student</p>
+            </div>
+
+            <div class="content-block">
+                <h4>About Me 🧑‍💻</h4>
+                <p class="text-lg text-gray-700">
+                    I’m a passionate BCA student with a growing interest in full-stack web development and AI-based solutions. I thrive on building creative and functional web projects, from portfolio websites to smart digital tools.
+                    Currently focused on learning modern web technologies, I enjoy experimenting with HTML, CSS, JavaScript, and React. I’m also exploring the world of AI and automation to integrate intelligent features into my projects.
+                    I believe in continuous learning and hands-on practice. I’m especially interested in building real-world applications, working on open-source projects, and collaborating with others to solve meaningful challenges.
+                </p>
+            </div>
+
+            <div class="content-block">
+                <h4>Skills 💡</h4>
+                <div class="skills-list">
+                    <span class="skill-tag">HTML</span>
+                    <span class="skill-tag">CSS</span>
+                    <span class="skill-tag">JavaScript</span>
+                    <span class="skill-tag">C (Basics)</span>
+                    <span class="skill-tag">Python (Learning)</span>
+                    <span class="skill-tag">React.js (Learning)</span>
+                    <span class="skill-tag">Bootstrap</span>
+                    <span class="skill-tag">Tailwind CSS</span>
+                    <span class="skill-tag">Node.js (Basics)</span>
+                    <span class="skill-tag">Express.js (Learning)</span>
+                    <span class="skill-tag">MongoDB (Basics)</span>
+                    <span class="skill-tag">MySQL (Learning)</span>
+                    <span class="skill-tag">Git</span>
+                    <span class="skill-tag">GitHub</span>
+                    <span class="skill-tag">VS Code</span>
+                    <span class="skill-tag">Figma (UI Practice)</span>
+                    <span class="skill-tag">Canva</span>
+                    <span class="skill-tag">Netlify</span>
+                    <span class="skill-tag">GitHub Pages</span>
+                    <span class="skill-tag">ChatGPT</span>
+                    <span class="skill-tag">Grok AI</span>
+                    <span class="skill-tag">Problem Solving</span>
+                    <span class="skill-tag">Team Collaboration</span>
+                    <span class="skill-tag">Quick Learner</span>
+                    <span class="skill-tag">Time Management</span>
+                    <span class="skill-tag">Communication</span>
+                    <span class="skill-tag">Adaptability</span>
+                    <span class="skill-tag">Goal-Oriented</span>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4>Experience 💼</h4>
+                <div class="experience-item">
+                    <h5>Web Developer Intern (Self-Initiated & Freelance Projects)</h5>
+                    <p>2024 – Present | Madanapalle, Andhra Pradesh</p>
+                    <ul class="list-disc list-inside text-gray-700 text-sm mt-1">
+                        <li>Created and deployed a responsive portfolio website using HTML, CSS, and JavaScript.</li>
+                        <li>Building an AI-based diet planner app as a personal project.</li>
+                        <li>Used Git and GitHub for version control and project backup.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="content-block">
+                <h4>Education 🎓</h4>
+                <div class="education-item">
+                    <h5>Bachelor of Computer Applications (BCA)</h5>
+                    <p>MCV Degree college, Punganur</p>
+                    <p>2024 – Present</p>
+                    <ul class="list-disc list-inside text-gray-700 text-sm mt-1">
+                        <li>Relevant Coursework: Web Development, Programming in C, DBMS, Operating Systems, Computer Networks.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <h4>Contact & Socials ✉️</h4>
+                <ul class="list-none space-y-2">
+                    <li><span class="font-semibold">Email:</span> <a href="mailto:sm5146279@gmail.com" class="hover:underline">sm5146279@gmail.com</a></li>
+                    <li><span class="font-semibold">Phone:</span> <a href="tel:+918309883312" class="hover:underline">+91-8309883312</a></li>
+                    <li><span class="font-semibold">Website:</span> <a href="https://musaibcode.github.io/portfolio" target="_blank" class="hover:underline">https://musaibcode.github.io/portfolio</a></li>
+                </ul>
+                <ul class="list-none flex justify-center space-x-4 mt-2">
+                    <li><a href="https://linkedin.com/in/musaibcode" target="_blank" class="hover:underline">LinkedIn</a></li>
+                    <li><a href="https://github.com/musaibcode" target="_blank" class="hover:underline">GitHub</a></li>
+                    <li><a href="https://twitter.com/mohathasha58850" target="_blank" class="hover:underline">Twitter</a></li>
+                </ul>
+            </div>
+            <div class="button-group mt-4">
+                <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+            </div>
+        </section>
+        <section class="max-w-6xl mx-auto p-6">
+            <h2 class="text-3xl font-semibold mb-6 text-center">My Projects 🚀</h2>
+            <div class="project-grid" id="mainProjectGrid">
+                <!-- Project cards will be rendered here -->
+            </div>
+        </section>
+      `;
+
+      renderProjectCards(); // Now call renderProjectCards after the grid element exists
+      gsap.from('.about-me-section', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+      gsap.from('.project-card', { opacity: 0, y: 20, duration: 0.5, stagger: 0.1, delay: 0.3, ease: "power2.out" }); // Staggered animation for cards
+    }
+
+    function renderProjectCards() {
+        console.log('renderProjectCards called');
+        const mainProjectGrid = document.getElementById('mainProjectGrid');
+        if (!mainProjectGrid) {
+            console.error('Error: mainProjectGrid not found during renderProjectCards!');
+            return;
+        }
+
+        const builtInProjects = [
+            { name: 'My Details 📄', description: 'My Bio, Skills & Contact', func: showAboutMe },
+            { name: 'Recipe Maker 🍳', description: 'Generate recipes based on ingredients.', func: showRecipeMaker },
+            { name: 'Calculator 🧮', description: 'Advanced calculations with matrix and currency support.', func: showCalculator },
+            { name: 'Attendance Tracker 📅', description: 'Track attendance with history and insights.', func: showAttendance },
+            { name: 'Song Recommender 🎶', description: 'Discover and play songs by genre/movie.', func: showSongRecommender },
+            { name: 'To-Do List 📋', description: 'Manage tasks with prioritization & filters.', func: showTodoList },
+            { name: 'Diet Planner 🥗', description: 'Plan meals with nutrition tracking & copy feature.', func: showDietPlanner },
+            { name: 'Contact Me ✉️', description: 'Send me a message.', func: showContactFormPage },
+            { name: '3D Showcase 🌌', description: 'Interactive 3D elements.', func: show3DFeature },
+            { name: 'AI Chatbot 🤖', description: 'Ask me anything about my work.', func: showAIChatbot }
+        ];
+
+        let allProjectHtml = builtInProjects.map(p => `
+            <div class="project-card" onclick="${p.func.name}(); animateButtonClick(this);">
+                <h3 class="text-xl font-semibold">${p.name}</h3>
+                <p>${p.description}</p>
+            </div>
+        `).join('');
+
+        const customProjects = JSON.parse(localStorage.getItem('customProjects')) || [];
+        allProjectHtml += customProjects.map((p, i) => `
+            <div class="project-card">
+                <h3 class="text-xl font-semibold">${sanitizeInput(p.name)}</h3>
+                <p>${sanitizeInput(p.description)}</p>
+                <div class="button-group">
+                    <button onclick="showCustomProject(${i}); animateButtonClick(this);">View</button>
+                    <button onclick="editProject(${i}, this);">Edit</button>
+                    <button onclick="deleteProject(${i}, this);">Delete</button>
+                </div>
+            </div>
+        `).join('');
+
+        mainProjectGrid.innerHTML = allProjectHtml;
+    }
+
+    function saveProject(buttonElement, index = null) {
+      console.log('saveProject called', {index, buttonElement});
+      if (buttonElement) animateButtonClick(buttonElement); // Animate the button that was clicked
+
+      const name = sanitizeInput(document.getElementById('projectName').value.trim());
+      const description = sanitizeInput(document.getElementById('projectDescription').value.trim());
+      if (!name || !description) {
+        showError('Project name and description are required!', 'modal-content');
+        return;
+      }
+      const projects = JSON.parse(localStorage.getItem('customProjects')) || [];
+      if (index !== null) {
+        projects[index] = { name, description, notes: projects[index].notes || [] };
+      } else {
+        projects.push({ name, description, notes: [] });
+      }
+      localStorage.setItem('customProjects', JSON.stringify(projects));
+      closeModal('addProjectModal');
+      showProjects();
+    }
+
+    function editProject(index, buttonElement) {
+      console.log('editProject called for index:', index, buttonElement);
+      animateButtonClick(buttonElement); // Animate the button that was clicked
+
+      const projects = JSON.parse(localStorage.getItem('customProjects')) || [];
+      document.getElementById('projectName').value = projects[index].name;
+      document.getElementById('projectDescription').value = projects[index].description;
+      const addProjectModal = document.getElementById('addProjectModal');
+      if (addProjectModal) {
+        addProjectModal.classList.remove('hidden');
+        addProjectModal.classList.add('active'); // Add active class for GSAP and display: flex
+        gsap.fromTo(addProjectModal, { opacity: 0, scale: 0.9, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+      }
+      // Set the onclick for the save button to include the index for editing
+      document.querySelector('#addProjectModal button[onclick*="saveProject"]').setAttribute('onclick', `saveProject(this, ${index});`);
+    }
+
+    function deleteProject(index, buttonElement) {
+      console.log('deleteProject called for index:', index, buttonElement);
+      animateButtonClick(buttonElement); // Animate the button that was clicked
+
+      const projects = JSON.parse(localStorage.getItem('customProjects')) || [];
+      const projectCard = buttonElement.closest('.project-card'); // Get the card element
+      if (projectCard) {
+          gsap.to(projectCard, { opacity: 0, y: -20, scale: 0.8, duration: 0.3, onComplete: () => {
+              projects.splice(index, 1);
+              localStorage.setItem('customProjects', JSON.stringify(projects));
+              showProjects(); // Re-render after animation
+          }});
+      } else {
+          // Fallback if card not found (shouldn't happen with proper event delegation)
+          projects.splice(index, 1);
+          localStorage.setItem('customProjects', JSON.stringify(projects));
+          showProjects();
+      }
+    }
+
+    function showCustomProject(index) {
+      console.log('showCustomProject called for index:', index);
+      const projects = JSON.parse(localStorage.getItem('customProjects')) || [];
+      const project = projects[index];
+      const mainContent = document.getElementById('main-content-area');
+      mainContent.innerHTML = `
+        <section class="project-details max-w-2xl mx-auto p-6 rounded-lg shadow-lg">
+          <h2 class="text-2xl font-semibold mb-4 text-center">${sanitizeInput(project.name)}</h2>
+          <p class="text-gray-600 mb-4 text-center">${sanitizeInput(project.description)}</p>
+          <div class="mb-6">
+              <h3 class="text-xl font-semibold mb-2">Project Media</h3>
+              <p class="text-gray-500">
+                  You can add images, videos, or a live demo here.
+                  <br>
+                  **Example for an image:** &lt;img src="https://placehold.co/600x400/8b5cf6/ffffff?text=Project+Image" alt="Project Image" class="w-full h-auto rounded-lg"&gt;
+                  <br>
+                  **Example for a video:** &lt;video controls src="https://www.w3schools.com/html/mov_bbb.mp4" class="w-full h-auto rounded-lg"&gt;&lt;/video&gt;
+              </p>
+              <!-- Add your project-specific media here -->
+          </div>
+          <div class="button-group">
+            <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+          </div>
+        </section>
+      `;
+      gsap.from('.project-details', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+    
+    function showContactFormPage() {
+        console.log('showContactFormPage called');
+        const mainContent = document.getElementById('main-content-area');
+        mainContent.innerHTML = `
+            <section class="contact-form max-w-2xl mx-auto p-6 rounded-lg shadow-lg">
+                <h2 class="text-2xl font-semibold mb-4 text-center">Contact Me ✉️</h2>
+                <p class="text-gray-600 mb-4 text-center">
+                    Fill out the form below to send me a message. **To make this work, replace the \`action\` attribute in the form with a service like Formspree or a backend endpoint.**
+                    <br>
+                    You can get a Formspree endpoint by signing up at <a href="https://formspree.io" target="_blank" class="text-purple-600 hover:underline">Formspree.io</a>.
+                </p>
+                <form id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+                    <input type="text" name="name" placeholder="Your Name" required class="mb-3">
+                    <input type="email" name="email" placeholder="Your Email" required class="mb-3">
+                    <textarea name="message" placeholder="Your Message" rows="5" required class="mb-3"></textarea>
+                    <button type="submit" class="w-full" onclick="animateButtonClick(this);">Send Message</button>
+                </form>
+                <div class="button-group mt-4">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        gsap.from('.contact-form', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+
+    function show3DFeature() {
+        console.log('show3DFeature called');
+        const mainContent = document.getElementById('main-content-area');
+        mainContent.innerHTML = `
+            <section class="ai-chat-section max-w-2xl mx-auto p-6 rounded-lg shadow-lg text-center">
+                <h2 class="text-2xl font-semibold mb-4">3D Showcase 🌌</h2>
+                <p class="text-gray-600 mb-4">
+                    This section is reserved for interactive 3D graphics. You can integrate libraries like Three.js here to display models, animations, or interactive scenes.
+                    <br><br>
+                    **Example:** You could add a canvas element here and initialize a Three.js scene to render a spinning cube or a more complex 3D environment.
+                </p>
+                <div id="threejs-container" style="width: 100%; height: 400px; background-color: var(--input-bg); border-radius: 8px; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; color: var(--text-gray-600);">
+                    <!-- Your Three.js canvas will go here -->
+                    <p class="text-gray-500 pt-20">Placeholder for 3D content</p>
+                </div>
+                <div class="button-group">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        gsap.from('.ai-chat-section', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+        // Example of where you would initialize Three.js
+        // const scene = new THREE.Scene();
+        // const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        // const renderer = new THREE.WebGLRenderer();
+        // renderer.setSize(document.getElementById('threejs-container').clientWidth, document.getElementById('threejs-container').clientHeight);
+        // document.getElementById('threejs-container').appendChild(renderer.domElement);
+        // ... rest of your Three.js code
+    }
+
+    function showAIChatbot() {
+        console.log('showAIChatbot called');
+        const mainContent = document.getElementById('main-content-area');
+        mainContent.innerHTML = `
+            <section class="ai-chat-section max-w-2xl mx-auto p-6 rounded-lg shadow-lg text-center">
+                <h2 class="text-2xl font-semibold mb-4">AI Chatbot 🤖</h2>
+                <p class="text-gray-600 mb-4">
+                    This section is for an AI chatbot. You could integrate a language model here (like Google's Gemini API) to create an interactive assistant that answers questions about your portfolio, skills, or projects.
+                    <br><br>
+                    **Example:** The chatbot could respond to queries like "What is your experience with React?" or "Tell me about your Recipe Maker project."
+                </p>
+                <div class="chat-container bg-gray-100 dark:bg-gray-700 p-4 rounded-lg h-64 overflow-y-auto mb-4 text-left">
+                    <div class="message text-gray-800 dark:text-gray-200">**Bot:** Hello! How can I help you today regarding this portfolio?</div>
+                    <!-- Chat messages will appear here -->
+                </div>
+                <input type="text" id="chatInput" placeholder="Type your message..." class="mb-3">
+                <button onclick="sendMessageToAI(this);" class="w-full">Send</button>
+                <div class="button-group mt-4">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        gsap.from('.ai-chat-section', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+        // Placeholder for AI interaction logic
+        window.sendMessageToAI = function(buttonElement) {
+            console.log('sendMessageToAI called', buttonElement);
+            animateButtonClick(buttonElement);
+
+            const chatInput = document.getElementById('chatInput');
+            const message = sanitizeInput(chatInput.value.trim());
+            if (!message) return;
+
+            const chatContainer = document.querySelector('.chat-container');
+            chatContainer.innerHTML += `<div class="message text-right text-blue-600">**You:** ${message}</div>`;
+            chatInput.value = '';
+            chatContainer.scrollTop = chatContainer.scrollHeight; // Scroll to bottom
+
+            // Simulate AI response (replace with actual API call)
+            setTimeout(() => {
+                chatContainer.innerHTML += `<div class="message text-left text-gray-800 dark:text-gray-200">**Bot:** I'm just a placeholder AI for now! But soon I could tell you more about "${message}".</div>`;
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+            }, 1000);
+        };
+    }
+
+
+    // Recipe Maker
+    function showRecipeMaker(page = 1) {
+      console.log('showRecipeMaker called');
+      const mainContent = document.getElementById('main-content-area');
+      mainContent.innerHTML = `
+        <section class="recipe-maker max-w-md mx-auto p-6 rounded-lg shadow-lg">
+          <h2 class="text-xl font-semibold mb-4 text-center">Recipe Maker 🍳</h2>
+          <input type="text" id="ingredientsInput" placeholder="Enter ingredients (e.g., chicken, rice)" class="p-2 border rounded-lg mb-3">
+          <div class="button-group">
+            <button onclick="suggestRecipe(${page}, this);">Suggest Recipe</button>
+            <button onclick="clearIngredients(this);">Clear Ingredients</button>
+            <input type="file" id="importRecipes" accept=".json" class="hidden">
+            <button onclick="document.getElementById('importRecipes').click(); animateButtonClick(this);">Import Recipes</button>
+            <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+          </div>
+          <div id="recipeOutput" class="mt-4"></div>
+          <div id="savedRecipes" class="mt-4"></div>
+          <div id="pagination" class="pagination"></div>
+        </section>
+      `;
+      renderSavedRecipes();
+      document.getElementById('importRecipes').addEventListener('change', importRecipes);
+      suggestRecipe(page);
+      gsap.from('.recipe-maker', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+
+    function clearIngredients(buttonElement) {
+        console.log('clearIngredients called', buttonElement);
+        animateButtonClick(buttonElement);
+        const ingredientsInput = document.getElementById('ingredientsInput');
+        if (ingredientsInput) {
+            ingredientsInput.value = '';
+            suggestRecipe(); // Re-render with all recipes
+        }
+    }
+
+    function suggestRecipe(page, buttonElement = null) {
+      console.log('suggestRecipe called', {page, buttonElement});
+      if (buttonElement) animateButtonClick(buttonElement);
+
+      const ingredients = sanitizeInput(document.getElementById('ingredientsInput').value.trim().toLowerCase());
+      const allRecipes = JSON.parse(localStorage.getItem('recipes')) || [
+        { label: 'Chicken Fried Rice', ingredients: ['chicken', 'rice', 'soy sauce', 'peas', 'carrots'], instructions: 'Cook rice. Stir-fry chicken, add vegetables, mix with rice and soy sauce.', calories: 600, protein: 30 },
+        { label: 'Tomato Pasta', ingredients: ['pasta', 'tomato', 'garlic', 'olive oil', 'basil'], instructions: 'Boil pasta. Sauté garlic, add tomato sauce, mix with pasta, garnish with basil.', calories: 500, protein: 15 },
+        { label: 'Beef Stew', ingredients: ['beef', 'potato', 'carrots', 'onions', 'broth'], instructions: 'Brown beef, add vegetables and broth, simmer until tender.', calories: 700, protein: 40 },
+        { label: 'Vegetable Curry', ingredients: ['potato', 'carrot', 'curry paste', 'coconut milk'], instructions: 'Sauté curry paste, add vegetables and coconut milk, simmer until cooked.', calories: 450, protein: 10 },
+        { label: 'Grilled Salmon', ingredients: ['salmon', 'lemon', 'olive oil', 'herbs'], instructions: 'Marinate salmon with lemon and herbs, grill until cooked.', calories: 400, protein: 35 },
+        { label: 'Chicken Alfredo', ingredients: ['chicken', 'pasta', 'cream', 'parmesan'], instructions: 'Cook pasta, sauté chicken, mix with cream and parmesan.', calories: 800, protein: 45 },
+        { label: 'Veggie Pizza', ingredients: ['dough', 'tomato', 'cheese', 'bell peppers'], instructions: 'Spread sauce on dough, add toppings, bake at 425°F.', calories: 600, protein: 20 },
+        { label: 'Beef Tacos', ingredients: ['beef', 'tortilla', 'lettuce', 'cheese'], instructions: 'Cook beef, assemble in tortillas with toppings.', calories: 550, protein: 25 },
+        { label: 'Lentil Soup', ingredients: ['lentils', 'carrot', 'onion', 'broth'], instructions: 'Simmer lentils with vegetables and broth.', calories: 350, protein: 18 },
+        { label: 'Pancakes', ingredients: ['flour', 'milk', 'egg', 'sugar'], instructions: 'Mix batter, cook on griddle until golden.', calories: 400, protein: 10 },
+        { label: 'Caesar Salad', ingredients: ['lettuce', 'croutons', 'parmesan', 'caesar dressing'], instructions: 'Toss lettuce with dressing, top with croutons and cheese.', calories: 300, protein: 8 },
+        { label: 'Stir-Fry Tofu', ingredients: ['tofu', 'soy sauce', 'broccoli', 'bell peppers'], instructions: 'Stir-fry tofu and vegetables with soy sauce.', calories: 350, protein: 20 },
+        { label: 'Baked Chicken', ingredients: ['chicken', 'olive oil', 'spices'], instructions: 'Season chicken, bake at 375°F until cooked.', calories: 450, protein: 35 },
+        { label: 'Spaghetti Bolognese', ingredients: ['pasta', 'beef', 'tomato', 'onion'], instructions: 'Cook pasta, simmer beef with tomato sauce.', calories: 650, protein: 30 },
+        { label: 'Quinoa Salad', ingredients: ['quinoa', 'cucumber', 'tomato', 'feta'], instructions: 'Cook quinoa, mix with chopped vegetables and feta.', calories: 400, protein: 15 },
+        { label: 'Shrimp Stir-Fry', ingredients: ['shrimp', 'soy sauce', 'garlic', 'vegetables'], instructions: 'Stir-fry shrimp and vegetables with soy sauce.', calories: 350, protein: 25 },
+        { label: 'Mushroom Risotto', ingredients: ['rice', 'mushroom', 'broth', 'parmesan'], instructions: 'Cook rice with broth, add mushrooms and cheese.', calories: 500, protein: 12 },
+        { label: 'Egg Fried Rice', ingredients: ['egg', 'rice', 'soy sauce', 'peas'], instructions: 'Scramble eggs, stir-fry with rice and peas.', calories: 450, protein: 15 },
+        { label: 'BBQ Chicken', ingredients: ['chicken', 'bbq sauce', 'spices'], instructions: 'Coat chicken with sauce, grill until done.', calories: 500, protein: 35 },
+        { label: 'Fruit Smoothie', ingredients: ['banana', 'berry', 'yogurt', 'milk'], instructions: 'Blend all ingredients until smooth.', calories: 250, protein: 10 }
+      ];
+      const itemsPerPage = 10;
+      const inputIngredients = ingredients ? ingredients.split(',').map(i => i.trim()) : [];
+      const matches = inputIngredients.length
+        ? allRecipes.filter(r => inputIngredients.every(ing => r.ingredients.some(i => i.toLowerCase().includes(ing))))
+        : allRecipes;
+      const totalPages = Math.ceil(matches.length / itemsPerPage);
+      const start = (page - 1) * itemsPerPage;
+      const end = start + itemsPerPage;
+      
+      const recipeOutputDiv = document.getElementById('recipeOutput');
+      recipeOutputDiv.innerHTML = matches.length ? matches.slice(start, end).map((r) => `
+        <div class="p-2 border-b recipe-item">
+          <h3 class="text-lg font-semibold">${r.label}</h3>
+          <p>Ingredients: ${r.ingredients.join(', ')}</p>
+          <p>Instructions: ${r.instructions}</p>
+          <p>Calories: ${r.calories} kcal, Protein: ${r.protein}g</p>
+          <div class="button-group">
+            <button onclick="saveRecipe(${JSON.stringify(r).replace(/"/g, '&quot;')}, this);">Save Recipe</button>
+            <button onclick="addRecipeToDiet(${JSON.stringify(r).replace(/"/g, '&quot;')}, this);">Add to Diet</button>
+          </div>
+        </div>
+      `).join('') : '<p>No recipes found! Try different ingredients or leave blank to see all.</p>';
+
+      gsap.fromTo(recipeOutputDiv.children, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
+
+
+      document.getElementById('pagination').innerHTML = `
+        <button onclick="suggestRecipe(${page - 1}, this);" ${page === 1 ? 'disabled' : ''}>Previous</button>
+        <span>Page ${page} of ${totalPages}</span>
+        <button onclick="suggestRecipe(${page + 1}, this);" ${page === totalPages ? 'disabled' : ''}>Next</button>
+      `;
+    }
+
+    function saveRecipe(recipeObject, buttonElement) {
+      console.log('saveRecipe called for recipe:', recipeObject, buttonElement);
+      animateButtonClick(buttonElement);
+
+      let saved = JSON.parse(localStorage.getItem('savedRecipes')) || [];
+      
+      // Ensure the recipe object is valid before saving
+      if (recipeObject && typeof recipeObject.label === 'string') {
+        // Only add if not already saved by label
+        if (!saved.some(r => r && r.label === recipeObject.label)) {
+          saved.push(recipeObject);
+          localStorage.setItem('savedRecipes', JSON.stringify(saved));
+          renderSavedRecipes();
+          showError('Recipe saved successfully!', 'recipe-maker'); // Provide feedback
+        } else {
+          showError('Recipe already saved!', 'recipe-maker');
+        }
+      } else {
+        showError('Invalid recipe selected for saving.', 'recipe-maker');
+      }
+    }
+
+    function addRecipeToDiet(recipeObject, buttonElement) {
+      console.log('addRecipeToDiet called for recipe:', recipeObject, buttonElement);
+      animateButtonClick(buttonElement);
+
+      let meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+      // Initialize empty arrays for each day if they don't exist
+      for(let i=0; i<7; i++) {
+          if (!meals[i]) meals[i] = [];
+      }
+
+      if (recipeObject && typeof recipeObject.label === 'string') {
+        const meal = { name: recipeObject.label, calories: recipeObject.calories, protein: recipeObject.protein, type: 'Lunch' }; // Default to Lunch
+        meals[0].push(meal); // Add to Monday (index 0)
+        localStorage.setItem('meals', JSON.stringify(meals));
+        showError('Recipe added to diet plan (Monday, Lunch)!', 'recipe-maker');
+      } else {
+        showError('Invalid recipe selected to add to diet.', 'recipe-maker');
+      }
+    }
+
+    function renderSavedRecipes() {
+      console.log('renderSavedRecipes called');
+      const saved = JSON.parse(localStorage.getItem('savedRecipes')) || [];
+      // Filter out any null or undefined entries or entries without a label property
+      const validSavedRecipes = saved.filter(r => r && typeof r.label === 'string');
+
+      const savedRecipesDiv = document.getElementById('savedRecipes');
+      savedRecipesDiv.innerHTML = validSavedRecipes.length ? `
+        <h3 class="text-lg font-semibold mt-4">Saved Recipes</h3>
+        <ul class="list-disc list-inside">
+        ${validSavedRecipes.map(r => `
+          <li class="p-2 border-b flex justify-between items-center saved-recipe-item">
+            <span>${sanitizeInput(r.label)}</span>
+            <div class="button-group">
+              <button onclick="deleteSavedRecipe('${sanitizeInput(r.label)}', this);" class="bg-red-600 text-white px-2 py-1 rounded-lg">Delete</button>
+            </div>
+          </li>
+        `).join('')}
+        </ul>
+      ` : '';
+
+      if (validSavedRecipes.length > 0) {
+          gsap.fromTo(savedRecipesDiv.querySelectorAll('.saved-recipe-item'), { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
+      }
+    }
+
+    function deleteSavedRecipe(labelToDelete, buttonElement) {
+        console.log('deleteSavedRecipe called for label:', labelToDelete, buttonElement);
+        animateButtonClick(buttonElement); // Animate the clicked button
+        const listItem = buttonElement.closest('.saved-recipe-item');
+        if (listItem) {
+            gsap.to(listItem, { opacity: 0, x: 50, height: 0, padding: 0, margin: 0, duration: 0.3, ease: "power1.in", onComplete: () => {
+                let saved = JSON.parse(localStorage.getItem('savedRecipes')) || [];
+                saved = saved.filter(r => r && r.label !== labelToDelete);
+                localStorage.setItem('savedRecipes', JSON.stringify(saved));
+                renderSavedRecipes(); // Re-render the list without the deleted item
+            }});
+        } else {
+            // Fallback if animation target not found (should not happen with proper event delegation)
+            let saved = JSON.parse(localStorage.getItem('savedRecipes')) || [];
+            saved = saved.filter(r => r && r.label !== labelToDelete);
+            localStorage.setItem('savedRecipes', JSON.stringify(saved));
+            renderSavedRecipes();
+        }
+    }
+
+    function importRecipes(e) {
+      console.log('importRecipes called');
+      // No buttonElement for file input change, so no animateButtonClick here.
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          try {
+            const imported = JSON.parse(e.target.result);
+            if (!Array.isArray(imported)) throw new Error('Invalid format');
+            // Basic validation for imported recipes
+            const sanitizedImported = imported.filter(r => r && typeof r.label === 'string' && Array.isArray(r.ingredients) && typeof r.instructions === 'string' && typeof r.calories === 'number' && typeof r.protein === 'number');
+            localStorage.setItem('recipes', JSON.stringify(sanitizedImported));
+            showRecipeMaker();
+            showError('Recipes imported successfully!', 'recipe-maker');
+          } catch(error) {
+            showError('Invalid JSON file or format: ' + error.message, 'recipe-maker');
+          }
+        };
+        reader.readAsText(file);
+      }
+    }
+
+    // Calculator
+    function showCalculator() {
+      console.log('showCalculator called');
+      const mainContent = document.getElementById('main-content-area');
+      mainContent.innerHTML = `
+        <section class="calculator max-w-sm mx-auto p-4 rounded-lg shadow-lg">
+          <h2 class="text-xl font-semibold mb-4 text-center">Advanced Calculator 🧮</h2>
+          <select id="calcMode" class="p-2 border rounded-lg w-full mb-3" onchange="updateCalculatorUI(this);">
+            <option value="basic">Basic</option>
+            <option value="unit">Unit Conversion</option>
+            <option value="scientific">Scientific</option>
+            <option value="financial">Financial</option>
+            <option value="statistical">Statistical</option>
+            <option value="geometric">Geometric</option>
+            <option value="matrix">Matrix Operations</option>
+            <option value="logarithmic">Logarithmic</option>
+            <option value="currency">Currency Conversion</option>
+          </select>
+          <div id="calculator-ui"></div>
+          <div class="button-group mt-4">
+            <button onclick="explainCalculation(this);">Explain</button>
+            <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+          </div>
+          <div id="explanationOutput" class="mt-4"></div>
+          <div id="calcHistory" class="mt-4"></div>
+        </section>
+      `;
+      // The onchange handler is directly in the HTML for calcMode
+      updateCalculatorUI();
+      renderCalcHistory();
+      gsap.from('.calculator', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+
+    function updateCalculatorUI(selectElement = null) {
+      console.log('updateCalculatorUI called', selectElement);
+      if (selectElement) animateButtonClick(selectElement);
+
+      const mode = document.getElementById('calcMode').value;
+      const uiContainer = document.getElementById('calculator-ui');
+
+      let html = '';
+      if (mode === 'basic') {
+        html = `
+          <div id="calcDisplay" class="calculator-display">0</div>
+          <div class="calculator-grid">
+            <button onclick="addToCalc('7', this);">7</button>
+            <button onclick="addToCalc('8', this);">8</button>
+            <button onclick="addToCalc('9', this);">9</button>
+            <button onclick="calculate('/', this);" class="operator">/</button>
+            <button onclick="addToCalc('4', this);">4</button>
+            <button onclick="addToCalc('5', this);">5</button>
+            <button onclick="addToCalc('6', this);">6</button>
+            <button onclick="calculate('*', this);" class="operator">*</button>
+            <button onclick="addToCalc('1', this);">1</button>
+            <button onclick="addToCalc('2', this);">2</button>
+            <button onclick="addToCalc('3', this);">3</button>
+            <button onclick="calculate('-', this);" class="operator">-</button>
+            <button onclick="addToCalc('0', this);">0</button>
+            <button onclick="addToCalc('.', this);">.</button>
+            <button onclick="calculate('=', this);" class="equals">=</button>
+            <button onclick="clearCalc(this);" class="clear">C</button>
+          </div>
+        `;
+      } else if (mode === 'scientific') {
+        html = `
+          <input type="text" id="calcInput" class="p-2 border rounded-lg w-full mb-3" placeholder="Enter value or expression (e.g., 90, sin(90))">
+          <div class="calculator-grid">
+            <button onclick="calculate('sin', this);">sin</button>
+            <button onclick="calculate('cos', this);">cos</button>
+            <button onclick="calculate('tan', this);">tan</button>
+            <button onclick="calculate('sqrt', this);">sqrt</button>
+            <button onclick="calculate('log', this);">log10</button>
+            <button onclick="calculate('ln', this);">ln</button>
+            <button onclick="addToCalc('(', this);">(</button>
+            <button onclick="addToCalc(')', this);">)</button>
+            <button onclick="addToCalc('7', this);">7</button>
+            <button onclick="addToCalc('8', this);">8</button>
+            <button onclick="addToCalc('9', this);">9</button>
+            <button onclick="addToCalc('/', this);" class="operator">/</button>
+            <button onclick="addToCalc('4', this);">4</button>
+            <button onclick="addToCalc('5', this);">5</button>
+            <button onclick="addToCalc('6', this);">6</button>
+            <button onclick="addToCalc('*', this);" class="operator">*</button>
+            <button onclick="addToCalc('1', this);">1</button>
+            <button onclick="addToCalc('2', this);">2</button>
+            <button onclick="addToCalc('3', this);">3</button>
+            <button onclick="addToCalc('-', this);" class="operator">-</button>
+            <button onclick="addToCalc('0', this);">0</button>
+            <button onclick="addToCalc('.', this);">.</button>
+            <button onclick="calculate('+', this);" class="operator">+</button>
+            <button onclick="clearCalc(this);" class="clear">C</button>
+            <button onclick="calculate('=', this);" class="equals" style="grid-column: span 2;">=</button>
+          </div>
+        `;
+      } else if (mode === 'unit') {
+        html = `
+          <input type="number" id="unitValue" class="p-2 border rounded-lg w-full mb-3" placeholder="Value to convert">
+          <select id="fromUnitType" class="p-2 border rounded-lg w-full mb-2" onchange="populateUnits('from', this);">
+            <option value="">--Select Type--</option>
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+            <option value="volume">Volume</option>
+          </select>
+          <select id="fromUnit" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+            <option value="">--From Unit--</option>
+          </select>
+          <select id="toUnitType" class="p-2 border rounded-lg w-full mb-2" onchange="populateUnits('to', this);">
+            <option value="">--Select Type--</option>
+            <option value="length">Length</option>
+            <option value="mass">Mass</option>
+            <option value="volume">Volume</option>
+          </select>
+          <select id="toUnit" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+            <option value="">--To Unit--</option>
+          </select>
+          <button onclick="calculate('unitConvert', this);" class="w-full">Convert</button>
+        `;
+      } else if (mode === 'financial') {
+        html = `
+          <select id="financialType" class="p-2 border rounded-lg w-full mb-3" onchange="updateFinancialInputs(this);">
+            <option value="">--Select Calculation--</option>
+            <option value="CI">Compound Interest</option>
+            <option value="Loan">Loan Monthly Payment</option>
+            <option value="FV">Future Value</option>
+            <option value="PV">Present Value</option>
+          </select>
+          <div id="financialInputs"></div>
+          <button onclick="calculate('financial', this);" class="w-full">Calculate</button>
+        `;
+      } else if (mode === 'statistical') {
+        html = `
+          <input type="text" id="statsInput" class="p-2 border rounded-lg w-full mb-3" placeholder="Enter comma-separated numbers (e.g., 10,20,30)">
+          <div class="button-group">
+            <button onclick="calculate('Mean', this);">Mean</button>
+            <button onclick="calculate('SD', this);">Std Dev</button>
+            <button onclick="calculate('Median', this);">Median</button>
+          </div>
+        `;
+      } else if (mode === 'geometric') {
+        html = `
+          <select id="geometricShape" class="p-2 border rounded-lg w-full mb-3" onchange="updateGeometricInputs(this);">
+            <option value="">--Select Shape--</option>
+            <option value="Circle">Circle Area</option>
+            <option value="Rectangle">Rectangle Area</option>
+            <option value="Triangle">Triangle Area</option>
+          </select>
+          <div id="geometricInputs"></div>
+          <button onclick="calculate('geometric', this);" class="w-full">Calculate Area</button>
+        `;
+      } else if (mode === 'logarithmic') {
+        html = `
+          <input type="number" id="logValue" class="p-2 border rounded-lg w-full mb-3" placeholder="Enter value">
+          <div class="button-group">
+            <button onclick="calculate('log2', this);">log2</button>
+            <button onclick="calculate('log10', this);">log10</button>
+            <button onclick="calculate('ln', this);">ln</button>
+          </div>
+        `;
+      } else if (mode === 'currency') {
+        html = `
+          <input type="number" id="currencyValue" class="p-2 border rounded-lg w-full mb-3" placeholder="Amount to convert">
+          <select id="fromCurrency" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+            <option value="INR">INR</option>
+          </select>
+          <select id="toCurrency" class="p-2 border rounded-lg w-full mb-3" onchange="animateButtonClick(this);">
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+            <option value="INR">INR</option>
+          </select>
+          <button onclick="calculate('currencyConvert', this);" class="w-full">Convert</button>
+        `;
+      } else if (mode === 'matrix') {
+        html = `
+          <div id="matrix-controls">
+            <div class="flex items-center mb-2">
+              <label for="matrixSize" class="mr-2">Size:</label>
+              <select id="matrixSize" class="p-2 border rounded-lg" onchange="renderMatrixGrids(this);">
+                <option value="2">2x2</option>
+                <option value="3">3x3</option>
+              </select>
+            </div>
+          </div>
+          <h3 class="font-semibold mt-4">Matrix A</h3>
+          <div id="matrixA-grid" class="matrix-grid mb-4"></div>
+          <div id="matrixB-container"></div>
+          <div class="button-group mb-3">
+            <button onclick="calculateMatrix('add', this);">Add</button>
+            <button onclick="calculateMatrix('multiply', this);">Multiply</button>
+            <button onclick="calculateMatrix('determinant', this);">Determinant</button>
+            <button onclick="calculateMatrix('inverse', this);">Inverse</button>
+            <button onclick="clearMatrices(this);">Clear</button>
+          </div>
+          <div id="matrix-result-container" class="mt-4"></div>
+        `;
+      }
+      uiContainer.innerHTML = html;
+
+      // Initialize specific UI elements for modes that need them
+      if (mode === 'matrix') {
+        // The onchange handler for matrixSize is directly in the HTML
+        renderMatrixGrids();
+      } else if (mode === 'financial') {
+        updateFinancialInputs();
+      } else if (mode === 'geometric') {
+        updateGeometricInputs();
+      } else if (mode === 'unit') {
+        populateUnits('from'); // Initial population
+        populateUnits('to');
+      }
+    }
+
+    // Calculator Helper Functions for new UIs
+    const unitMap = {
+        length: {
+            'cm': 0.01, 'm': 1, 'km': 1000, 'miles': 1609.34, 'in': 0.0254, 'ft': 0.3048
+        },
+        mass: {
+            'g': 0.001, 'kg': 1, 'lb': 0.453592, 'oz': 0.0283495, 'mg': 0.000001
+        },
+        volume: {
+            'mL': 0.001, 'L': 1, 'gal': 3.78541, 'qt': 0.946353, 'pt': 0.473176
+        }
+    };
+
+    function populateUnits(direction, selectElement = null) {
+        console.log('populateUnits called', {direction, selectElement});
+        if (selectElement) animateButtonClick(selectElement);
+
+        const typeSelect = document.getElementById(`${direction}UnitType`);
+        const unitSelect = document.getElementById(`${direction}Unit`);
+        unitSelect.innerHTML = '<option value="">--Select Unit--</option>';
+        const selectedType = typeSelect.value;
+        if (selectedType && unitMap[selectedType]) {
+            for (const unit in unitMap[selectedType]) {
+                const option = document.createElement('option');
+                option.value = unit;
+                option.textContent = unit;
+                unitSelect.appendChild(option);
+            }
+        }
+    }
+
+    function updateFinancialInputs(selectElement = null) {
+        console.log('updateFinancialInputs called', selectElement);
+        if (selectElement) animateButtonClick(selectElement);
+
+        const financialType = document.getElementById('financialType').value;
+        const inputsContainer = document.getElementById('financialInputs');
+        let inputsHtml = '';
+        if (financialType === 'CI' || financialType === 'FV' || financialType === 'PV') {
+            inputsHtml = `
+                <input type="number" id="finPrincipal" placeholder="${financialType === 'CI' || financialType === 'FV' ? 'Principal/Present Value' : 'Future Value'}" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="finRate" placeholder="Annual Rate (%)" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="finTime" placeholder="Time (Years)" class="p-2 border rounded-lg w-full mb-3">
+            `;
+        } else if (financialType === 'Loan') {
+            inputsHtml = `
+                <input type="number" id="loanPrincipal" placeholder="Loan Amount" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="loanRate" placeholder="Annual Rate (%)" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="loanTime" placeholder="Loan Term (Years)" class="p-2 border rounded-lg w-full mb-3">
+            `;
+        }
+        inputsContainer.innerHTML = inputsHtml;
+    }
+
+    function updateGeometricInputs(selectElement = null) {
+        console.log('updateGeometricInputs called', selectElement);
+        if (selectElement) animateButtonClick(selectElement);
+
+        const geometricShape = document.getElementById('geometricShape').value;
+        const inputsContainer = document.getElementById('geometricInputs');
+        let inputsHtml = '';
+        if (geometricShape === 'Circle') {
+            inputsHtml = `<input type="number" id="geoRadius" placeholder="Radius" class="p-2 border rounded-lg w-full mb-3">`;
+        } else if (geometricShape === 'Rectangle') {
+            inputsHtml = `
+                <input type="number" id="geoLength" placeholder="Length" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="geoWidth" placeholder="Width" class="p-2 border rounded-lg w-full mb-3">
+            `;
+        } else if (geometricShape === 'Triangle') {
+            inputsHtml = `
+                <input type="number" id="geoBase" placeholder="Base" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="geoHeight" placeholder="Height" class="p-2 border rounded-lg w-full mb-3">
+            `;
+        }
+        inputsContainer.innerHTML = inputsHtml;
+    }
+
+    function renderMatrixGrids(selectElement = null) {
+      console.log('renderMatrixGrids called', selectElement);
+      if (selectElement) animateButtonClick(selectElement);
+
+      const size = document.getElementById('matrixSize').value;
+      const matrixAGrid = document.getElementById('matrixA-grid');
+      const matrixBContainer = document.getElementById('matrixB-container');
+      
+      matrixAGrid.innerHTML = `
+        <div class="matrix-grid" style="grid-template-columns: repeat(${size}, 1fr);">
+          ${Array.from({ length: size * size }, (_, i) => `
+            <input type="number" class="matrix-input p-1 border rounded" id="matrixA-${i}">
+          `).join('')}
+        </div>
+      `;
+      
+      matrixBContainer.innerHTML = `
+        <h3 class="font-semibold mt-4">Matrix B</h3>
+        <div class="matrix-grid" style="grid-template-columns: repeat(${size}, 1fr);">
+          ${Array.from({ length: size * size }, (_, i) => `
+            <input type="number" class="matrix-input p-1 border rounded" id="matrixB-${i}">
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function clearMatrices(buttonElement) {
+        console.log('clearMatrices called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const size = document.getElementById('matrixSize').value;
+        for (let i = 0; i < size * size; i++) {
+            const inputA = document.getElementById(`matrixA-${i}`);
+            if (inputA) inputA.value = '';
+            const inputB = document.getElementById(`matrixB-${i}`);
+            if (inputB) inputB.value = '';
+        }
+        document.getElementById('matrix-result-container').innerHTML = '';
+    }
+
+    function getMatrixValues(idPrefix, size) {
+        const matrix = [];
+        for (let i = 0; i < size; i++) {
+            const row = [];
+            for (let j = 0; j < size; j++) {
+                const inputElement = document.getElementById(`${idPrefix}-${i * size + j}`);
+                const value = inputElement ? parseFloat(inputElement.value) : NaN;
+                row.push(isNaN(value) ? 0 : value); // Default to 0 if input is empty or invalid
+            }
+            matrix.push(row);
+        }
+        return matrix;
+    }
+
+    function displayMatrixResult(result, size) {
+        let html = `
+          <h3 class="font-semibold">Result</h3>
+          <div class="matrix-grid" style="grid-template-columns: repeat(${size}, 1fr);">
+        `;
+        if (Array.isArray(result) && Array.isArray(result[0])) {
+            html += result.map(row => row.map(val => `
+                <div class="p-2 border rounded text-center">${val.toFixed(2)}</div>
+            `).join('')).join('');
+        } else {
+            html += `<div class="col-span-full p-2 border rounded text-center">${result.toFixed(4)}</div>`;
+        }
+        html += '</div>';
+        const resultContainer = document.getElementById('matrix-result-container');
+        resultContainer.innerHTML = html;
+        gsap.fromTo(resultContainer, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 });
+    }
+
+    function calculateMatrix(operation, buttonElement) {
+        console.log('calculateMatrix called for operation:', operation, buttonElement);
+        animateButtonClick(buttonElement);
+
+        const size = parseInt(document.getElementById('matrixSize').value);
+        const matrixA = getMatrixValues('matrixA', size);
+        let result;
+        try {
+            if (operation === 'add' || operation === 'multiply') {
+                const matrixB = getMatrixValues('matrixB', size);
+                if (operation === 'add') {
+                    result = math.add(matrixA, matrixB);
+                } else if (operation === 'multiply') {
+                    // Check for valid multiplication dimensions: columns of A must equal rows of B
+                    if (matrixA[0].length === matrixB.length) { 
+                        result = math.multiply(matrixA, matrixB);
+                    } else {
+                        throw new Error('Invalid matrix dimensions for multiplication!');
+                    }
+                }
+            } else if (operation === 'determinant') {
+                result = math.det(matrixA);
+            } else if (operation === 'inverse') {
+                result = math.inv(matrixA);
+            }
+            displayMatrixResult(result, size);
+            saveCalcHistory(`Matrix ${operation} (A): ${JSON.stringify(matrixA)} = ${JSON.stringify(result)}`);
+        } catch (e) {
+            document.getElementById('matrix-result-container').innerHTML = `<p class="text-red-500">${e.message}</p>`;
+            showError(e.message, 'calculator');
+        }
+    }
+
+    let currentInput = '0';
+    let operator = null;
+    let prevValue = null;
+    let waitingForNewNumber = false;
+
+    function updateDisplay() {
+        const display = document.getElementById('calcDisplay');
+        if (display) {
+            const oldText = display.textContent;
+            display.textContent = currentInput;
+            // Animate only if the content actually changes
+            if (oldText !== currentInput) {
+                gsap.fromTo(display, { scale: 1.05, opacity: 0.8 }, { scale: 1, opacity: 1, duration: 0.1, ease: "power1.out" });
+            }
+        }
+    }
+
+    function addToCalc(value, buttonElement) {
+        console.log('addToCalc called with value:', value, buttonElement);
+        animateButtonClick(buttonElement);
+
+        const mode = document.getElementById('calcMode').value;
+        if (mode === 'basic') {
+            if (value === '.' && currentInput.includes('.')) return;
+
+            if (waitingForNewNumber) {
+                currentInput = value === '.' ? '0.' : value;
+                waitingForNewNumber = false;
+            } else {
+                if (currentInput === '0' && value !== '.') {
+                    currentInput = value;
+                } else {
+                    currentInput += value;
+                }
+            }
+            updateDisplay();
+        } else {
+            // For non-basic modes, use the input field
+            const calcInput = document.getElementById('calcInput');
+            if (calcInput) calcInput.value += value;
+        }
+    }
+
+    function clearCalc(buttonElement) {
+        console.log('clearCalc called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const mode = document.getElementById('calcMode').value;
+        if (mode === 'basic') {
+            currentInput = '0';
+            operator = null;
+            prevValue = null;
+            waitingForNewNumber = false;
+            updateDisplay();
+        } else {
+            const calcInput = document.getElementById('calcInput');
+            if (calcInput) calcInput.value = '';
+            const statsInput = document.getElementById('statsInput');
+            if (statsInput) statsInput.value = '';
+            const logValue = document.getElementById('logValue');
+            if (logValue) logValue.value = '';
+            const currencyValue = document.getElementById('currencyValue');
+            if (currencyValue) currencyValue.value = '';
+            // Clear financial/geometric inputs
+            const finInputs = document.getElementById('financialInputs');
+            if (finInputs) finInputs.innerHTML = '';
+            const geoInputs = document.getElementById('geometricInputs');
+            if (geoInputs) geoInputs.innerHTML = '';
+            const unitValue = document.getElementById('unitValue');
+            if (unitValue) unitValue.value = '';
+            const fromUnitType = document.getElementById('fromUnitType');
+            if (fromUnitType) fromUnitType.value = '';
+            const fromUnit = document.getElementById('fromUnit');
+            if (fromUnit) fromUnit.innerHTML = '<option value="">--From Unit--</option>';
+            const toUnitType = document.getElementById('toUnitType');
+            if (toUnitType) toUnitType.value = '';
+            const toUnit = document.getElementById('toUnit');
+            if (toUnit) toUnit.innerHTML = '<option value="">--To Unit--</option>';
+        }
+        const explanationOutput = document.getElementById('explanationOutput');
+        if (explanationOutput) explanationOutput.innerHTML = '';
+    }
+
+    function calculate(op = null, buttonElement = null) {
+        console.log('calculate called for operation:', op, buttonElement);
+        if (buttonElement) animateButtonClick(buttonElement);
+
+        const mode = document.getElementById('calcMode').value;
+        let input;
+        let result;
+        let displayElement;
+
+        try {
+            if (mode === 'basic') {
+                displayElement = document.getElementById('calcDisplay');
+                if (op && ['/', '*', '-', '+'].includes(op)) {
+                    if (operator && prevValue !== null) {
+                        try {
+                            prevValue = math.evaluate(`${prevValue} ${operator} ${currentInput}`);
+                            currentInput = prevValue.toString();
+                        } catch (e) {
+                            currentInput = 'Error';
+                            showError(e.message, 'calculator');
+                        }
+                    } else {
+                        prevValue = parseFloat(currentInput);
+                    }
+                    operator = op;
+                    waitingForNewNumber = true;
+                } else if (op === '=') {
+                    if (operator && prevValue !== null) {
+                        const expression = `${prevValue} ${operator} ${currentInput}`;
+                        result = math.evaluate(expression);
+                        saveCalcHistory(`Basic: ${expression} = ${result}`);
+                        currentInput = result.toString();
+                        prevValue = null;
+                        operator = null;
+                        waitingForNewNumber = true;
+                    }
+                }
+                updateDisplay();
+            } else {
+                displayElement = document.getElementById('calcInput') || document.getElementById('unitValue') || document.getElementById('statsInput') || document.getElementById('logValue') || document.getElementById('currencyValue');
+
+                input = displayElement ? displayElement.value.trim() : '';
+                if (!input && op !== '=') { showError('Enter a value!', 'calculator'); return; }
+
+                if (mode === 'scientific') {
+                    if (op === '=') {
+                        result = math.evaluate(input);
+                    } else {
+                        const functions = ['sin', 'cos', 'tan', 'sqrt', 'log', 'ln'];
+                        if (functions.includes(op)) {
+                            result = math.evaluate(`${op}(${input})`);
+                        } else {
+                            displayElement.value += op; // Append operator
+                            return;
+                        }
+                    }
+                    displayElement.value = result;
+                    saveCalcHistory(`Scientific: ${op}(${input}) = ${result}`);
+                } else if (mode === 'unitConvert') {
+                    const value = parseFloat(document.getElementById('unitValue').value);
+                    const fromUnit = document.getElementById('fromUnit').value;
+                    const toUnit = document.getElementById('toUnit').value;
+                    const fromType = document.getElementById('fromUnitType').value;
+                    const toType = document.getElementById('toUnitType').value;
+
+                    if (isNaN(value) || !fromUnit || !toUnit || fromType !== toType || value < 0) {
+                        showError('Please enter a valid positive value and select compatible units!', 'calculator');
+                        return;
+                    }
+                    const valueInBase = value * unitMap[fromType][fromUnit];
+                    result = valueInBase / unitMap[toType][toUnit];
+                    document.getElementById('unitValue').value = result.toFixed(4);
+                    saveCalcHistory(`Unit: ${value} ${fromUnit} to ${toUnit} = ${result.toFixed(4)}`);
+
+                } else if (mode === 'financial') {
+                    const financialType = document.getElementById('financialType').value;
+                    if (!financialType) { showError('Select a financial calculation type!', 'calculator'); return; }
+
+                    if (financialType === 'CI' || financialType === 'FV' || financialType === 'PV') {
+                        const principal = parseFloat(document.getElementById('finPrincipal').value);
+                        const rate = parseFloat(document.getElementById('finRate').value);
+                        const time = parseFloat(document.getElementById('finTime').value);
+                        if (isNaN(principal) || isNaN(rate) || isNaN(time) || principal < 0 || rate < 0 || time < 0) { showError('Enter valid non-negative numbers for all fields!', 'calculator'); return; }
+
+                        if (financialType === 'CI') {
+                            result = principal * Math.pow(1 + rate / 100, time);
+                            document.getElementById('financialInputs').innerHTML = `Compound Interest: ${result.toFixed(2)}`;
+                        } else if (financialType === 'FV') {
+                            result = principal * Math.pow(1 + rate / 100, time);
+                            document.getElementById('financialInputs').innerHTML = `Future Value: ${result.toFixed(2)}`;
+                        } else if (financialType === 'PV') {
+                            result = principal / Math.pow(1 + rate / 100, time);
+                            document.getElementById('financialInputs').innerHTML = `Present Value: ${result.toFixed(2)}`;
+                        }
+                        saveCalcHistory(`${financialType}: P=${principal}, R=${rate}, T=${time} = ${result.toFixed(2)}`);
+                    } else if (financialType === 'Loan') {
+                        const loanPrincipal = parseFloat(document.getElementById('loanPrincipal').value);
+                        const loanRate = parseFloat(document.getElementById('loanRate').value);
+                        const loanTime = parseFloat(document.getElementById('loanTime').value);
+                        if (isNaN(loanPrincipal) || isNaN(loanRate) || isNaN(loanTime) || loanPrincipal < 0 || loanRate < 0 || loanTime < 0) { showError('Enter valid non-negative numbers for all fields!', 'calculator'); return; }
+
+                        const monthlyRate = loanRate / 100 / 12;
+                        if (monthlyRate === 0) { // Handle zero interest rate for loan
+                            result = loanPrincipal / (loanTime * 12);
+                        } else {
+                            result = (loanPrincipal * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -loanTime * 12));
+                        }
+                        document.getElementById('financialInputs').innerHTML = `Monthly Payment: ${result.toFixed(2)}`;
+                        saveCalcHistory(`Loan: P=${loanPrincipal}, R=${loanRate}, T=${loanTime} = ${result.toFixed(2)}`);
+                    }
+                } else if (mode === 'statistical') {
+                    input = document.getElementById('statsInput').value.trim();
+                    const values = input.split(',').map(v => parseFloat(v.trim())).filter(n => !isNaN(n));
+                    if (values.length === 0) { showError('Enter valid comma-separated numbers!', 'calculator'); return; }
+
+                    if (op === 'Mean') {
+                        result = values.reduce((a, b) => a + b, 0) / values.length;
+                        document.getElementById('statsInput').value = `Mean: ${result.toFixed(2)}`;
+                    } else if (op === 'SD') {
+                        if (values.length < 2) { showError('Need at least 2 numbers for Standard Deviation!', 'calculator'); return; }
+                        const mean = values.reduce((a, b) => a + b, 0) / values.length;
+                        result = Math.sqrt(values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / values.length);
+                        document.getElementById('statsInput').value = `SD: ${result.toFixed(2)}`;
+                    } else if (op === 'Median') {
+                        const sorted = values.sort((a, b) => a - b);
+                        result = sorted.length % 2 ? sorted[Math.floor(sorted.length / 2)] : (sorted[sorted.length / 2 - 1] + sorted[sorted.length / 2]) / 2;
+                        document.getElementById('statsInput').value = `Median: ${result.toFixed(2)}`;
+                    }
+                    saveCalcHistory(`Statistical ${op}: ${input} = ${result.toFixed(2)}`);
+                } else if (mode === 'geometric') {
+                    const geometricShape = document.getElementById('geometricShape').value;
+                    if (!geometricShape) { showError('Select a geometric shape!', 'calculator'); return; }
+
+                    if (geometricShape === 'Circle') {
+                        const radius = parseFloat(document.getElementById('geoRadius').value);
+                        if (isNaN(radius) || radius < 0) { showError('Enter a valid positive radius!', 'calculator'); return; }
+                        result = Math.PI * radius * radius;
+                        document.getElementById('geometricInputs').innerHTML = `Area: ${result.toFixed(2)}`;
+                    } else if (geometricShape === 'Rectangle') {
+                        const length = parseFloat(document.getElementById('geoLength').value);
+                        const width = parseFloat(document.getElementById('geoWidth').value);
+                        if (isNaN(length) || isNaN(width) || length < 0 || width < 0) { showError('Enter valid positive length and width!', 'calculator'); return; }
+                        result = length * width;
+                        document.getElementById('geometricInputs').innerHTML = `Area: ${result.toFixed(2)}`;
+                    } else if (geometricShape === 'Triangle') {
+                        const base = parseFloat(document.getElementById('geoBase').value);
+                        const height = parseFloat(document.getElementById('geoHeight').value);
+                        if (isNaN(base) || isNaN(height) || base < 0 || height < 0) { showError('Enter valid positive base and height!', 'calculator'); return; }
+                        result = 0.5 * base * height;
+                        document.getElementById('geometricInputs').innerHTML = `Area: ${result.toFixed(2)}`;
+                    }
+                    saveCalcHistory(`Geometric ${geometricShape}: ${input} = ${result.toFixed(2)}`);
+                } else if (mode === 'logarithmic') {
+                    input = parseFloat(document.getElementById('logValue').value);
+                    if (isNaN(input) || input <= 0) { showError('Enter a valid positive number!', 'calculator'); return; }
+                    if (op === 'log2') {
+                        result = Math.log2(input);
+                        document.getElementById('logValue').value = `log2(${input}): ${result.toFixed(2)}`;
+                    } else if (op === 'log10') {
+                        result = Math.log10(input);
+                        document.getElementById('logValue').value = `log10(${input}): ${result.toFixed(2)}`;
+                    } else if (op === 'ln') {
+                        result = Math.log(input);
+                        document.getElementById('logValue').value = `ln(${input}): ${result.toFixed(2)}`;
+                    }
+                    saveCalcHistory(`Logarithmic ${op}: ${input} = ${result.toFixed(2)}`);
+                } else if (mode === 'currencyConvert') {
+                    const value = parseFloat(document.getElementById('currencyValue').value);
+                    const fromCurrency = document.getElementById('fromCurrency').value;
+                    const toCurrency = document.getElementById('toCurrency').value;
+                    if (isNaN(value) || value < 0 || !fromCurrency || !toCurrency) {
+                        showError('Enter a valid positive amount and select currencies!', 'calculator');
+                        return;
+                    }
+                    const rates = {
+                        'USD': { 'EUR': 0.85, 'INR': 83.0 },
+                        'EUR': { 'USD': 1.18, 'INR': 97.6 },
+                        'INR': { 'USD': 0.012, 'EUR': 0.010 }
+                    };
+                    if (fromCurrency === toCurrency) {
+                        result = value;
+                    } else if (rates[fromCurrency] && rates[fromCurrency][toCurrency]) {
+                        result = value * rates[fromCurrency][toCurrency];
+                    } else {
+                        showError('Conversion not supported for selected currencies!', 'calculator');
+                        return;
+                    }
+                    document.getElementById('currencyValue').value = `${result.toFixed(2)} ${toCurrency}`;
+                    saveCalcHistory(`Currency: ${value} ${fromCurrency} to ${toCurrency} = ${result.toFixed(2)}`);
+                }
+                // Animate the input field if it was used for display
+                if (displayElement) {
+                    gsap.fromTo(displayElement, { scale: 1.02, opacity: 0.8 }, { scale: 1, opacity: 1, duration: 0.1, ease: "power1.out" });
+                }
+            }
+        } catch (e) {
+            showError('Calculation Error: ' + e.message, 'calculator');
+        }
+    }
+
+
+    function explainCalculation(buttonElement) {
+      console.log('explainCalculation called', buttonElement);
+      animateButtonClick(buttonElement);
+
+      const mode = document.getElementById('calcMode').value;
+      let input = '';
+      if (mode === 'basic') {
+          input = currentInput;
+      } else {
+          const calcInput = document.getElementById('calcInput');
+          if (calcInput) input = calcInput.value;
+          const statsInput = document.getElementById('statsInput');
+          if (statsInput) input = statsInput.value;
+          const logValue = document.getElementById('logValue');
+          if (logValue) input = logValue.value;
+          const currencyValue = document.getElementById('currencyValue');
+          if (currencyValue) input = currencyValue.value;
+      }
+      
+      let explanation = "";
+      switch (mode) {
+        case 'basic':
+          explanation = `This is a basic arithmetic calculation using the current display value: ${input}. You can perform addition, subtraction, multiplication, and division.`;
+          break;
+        case 'unit':
+          explanation = `This function converts a value from one unit to another within the same type (e.g., length, mass, volume). You enter the value, select the 'from' unit type and unit, and the 'to' unit type and unit, then click convert.`;
+          break;
+        case 'scientific':
+          explanation = `This performs scientific calculations. You can enter a number and apply functions like sine, cosine, tangent, square root, or logarithms. You can also build more complex expressions.`;
+          break;
+        case 'financial':
+          explanation = `This mode offers various financial calculations like Compound Interest (CI), Loan Monthly Payments, Future Value (FV), and Present Value (PV). You input the relevant financial parameters for the selected calculation.`;
+          break;
+        case 'statistical':
+          explanation = `This calculates basic statistics (Mean, Standard Deviation, Median) for a set of comma-separated numbers.`;
+          break;
+        case 'geometric':
+          explanation = `This calculates the area of common geometric shapes (Circle, Rectangle, Triangle) based on the dimensions you provide.`;
+          break;
+        case 'matrix':
+          explanation = `This performs matrix operations like addition, multiplication, determinant, and inverse on 2x2 or 3x3 matrices. You input the values for Matrix A and optionally Matrix B.`;
+          break;
+        case 'logarithmic':
+          explanation = `This calculates logarithms of a given value to different bases (base 2, base 10, or natural logarithm).`;
+          break;
+        case 'currency':
+          explanation = `This converts an amount from one currency to another using predefined exchange rates.`;
+          break;
+        default:
+          explanation = "No explanation available for this mode.";
+      }
+      const explanationOutput = document.getElementById('explanationOutput');
+      if (explanationOutput) {
+          explanationOutput.innerHTML = `<p>${explanation}</p>`;
+          gsap.fromTo(explanationOutput, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 });
+      }
+    }
+
+    function saveCalcHistory(entry) {
+      console.log('saveCalcHistory called for entry:', entry);
+      const history = JSON.parse(localStorage.getItem('calcHistory')) || [];
+      history.unshift(entry);
+      if (history.length > 10) history.pop();
+      localStorage.setItem('calcHistory', JSON.stringify(history));
+      renderCalcHistory();
+    }
+
+    function renderCalcHistory() {
+      console.log('renderCalcHistory called');
+      const history = JSON.parse(localStorage.getItem('calcHistory')) || [];
+      const historyEl = document.getElementById('calcHistory');
+      if (historyEl) {
+        historyEl.innerHTML = history.length ? `
+          <h3 class="text-lg font-semibold mt-4">History</h3>
+          <ul class="list-disc list-inside">
+            ${history.map(item => `<li class="calc-history-item">${item}</li>`).join('')}
+          </ul>
+        ` : '';
+        if (history.length > 0) {
+            gsap.fromTo(historyEl.querySelectorAll('.calc-history-item'), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.05, ease: "power1.out" });
+        }
+      }
+    }
+
+    // Attendance Tracker
+    let attendanceChart;
+    function showAttendance() {
+        console.log('showAttendance called');
+        const mainContent = document.getElementById('main-content-area');
+        mainContent.innerHTML = `
+            <section class="attendance-tracker max-w-lg mx-auto p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4 text-center">Attendance Tracker 📅</h2>
+                <input type="text" id="subjectName" placeholder="Subject Name" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="classesAttended" placeholder="Classes Attended" class="p-2 border rounded-lg w-full mb-3">
+                <input type="number" id="totalClasses" placeholder="Total Classes" class="p-2 border rounded-lg w-full mb-3">
+                <div class="button-group">
+                    <button onclick="calculateAttendance(this);">Calculate</button>
+                    <button onclick="saveAttendance(this);">Save/Update</button>
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+                <div class="mt-4 text-center">
+                    <h3 id="attendanceResult" class="text-xl font-bold"></h3>
+                    <div class="chart-container mt-4">
+                      <canvas id="attendanceChart"></canvas>
+                    </div>
+                </div>
+                <div id="attendanceHistory" class="mt-4"></div>
+            </section>
+        `;
+        gsap.from('.attendance-tracker', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+        renderAttendanceHistory();
+    }
+
+    function calculateAttendance(buttonElement) {
+        console.log('calculateAttendance called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const attended = parseInt(document.getElementById('classesAttended').value);
+        const total = parseInt(document.getElementById('totalClasses').value);
+        if (isNaN(attended) || isNaN(total) || total <= 0 || attended < 0 || attended > total) { // Total classes must be positive
+            showError('Please enter valid numbers for classes attended and total classes (attended <= total, total > 0)!', 'attendance-tracker');
+            document.getElementById('attendanceResult').textContent = 'Invalid Input';
+            if (attendanceChart) attendanceChart.destroy(); // Clear chart on invalid input
+            return;
+        }
+        const percentage = ((attended / total) * 100).toFixed(2);
+        const attendanceResultEl = document.getElementById('attendanceResult');
+        attendanceResultEl.textContent = `Attendance: ${percentage}%`;
+        gsap.fromTo(attendanceResultEl, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3 });
+        
+        const ctx = document.getElementById('attendanceChart').getContext('2d');
+        if (attendanceChart) {
+            attendanceChart.destroy();
+        }
+        attendanceChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Attended', 'Missed'],
+                datasets: [{
+                    data: [attended, total - attended],
+                    backgroundColor: ['#8b5cf6', '#d8b4fe'],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false, // This is the key change for responsiveness
+              plugins: {
+                legend: {
+                  position: 'top',
+                },
+              },
+              animation: { // Animate chart drawing
+                animateScale: true,
+                animateRotate: true
+              }
+            }
+        });
+    }
+
+    function saveAttendance(buttonElement) {
+      console.log('saveAttendance called', buttonElement);
+      animateButtonClick(buttonElement);
+
+      const subject = sanitizeInput(document.getElementById('subjectName').value.trim());
+      const attended = parseInt(document.getElementById('classesAttended').value);
+      const total = parseInt(document.getElementById('totalClasses').value);
+
+      if (!subject || isNaN(attended) || isNaN(total) || total <= 0 || attended < 0 || attended > total) {
+        showError('Please fill out all fields with valid numbers (attended <= total, total > 0)!', 'attendance-tracker');
+        return;
+      }
+
+      const history = JSON.parse(localStorage.getItem('attendanceHistory')) || [];
+      const existingEntryIndex = history.findIndex(h => h.subject.toLowerCase() === subject.toLowerCase()); // Case-insensitive check
+
+      if (existingEntryIndex !== -1) {
+        history[existingEntryIndex] = { subject, attended, total };
+      } else {
+        history.push({ subject, attended, total });
+      }
+
+      localStorage.setItem('attendanceHistory', JSON.stringify(history));
+      renderAttendanceHistory();
+      showError('Attendance saved!', 'attendance-tracker');
+    }
+
+    function renderAttendanceHistory() {
+      console.log('renderAttendanceHistory called');
+      const history = JSON.parse(localStorage.getItem('attendanceHistory')) || [];
+      const historyEl = document.getElementById('attendanceHistory');
+      if (historyEl) {
+        historyEl.innerHTML = history.length ? `
+          <h3 class="text-lg font-semibold mt-4">Saved Attendance</h3>
+          <ul class="list-disc list-inside">
+            ${history.map((item, index) => `
+              <li class="attendance-history-item">
+                ${sanitizeInput(item.subject)}: ${item.attended}/${item.total} (${((item.attended/item.total)*100).toFixed(2)}%)
+                <button onclick="deleteAttendance(${index}, this);" class="bg-red-600 text-white text-xs px-1 py-0.5 rounded-lg ml-2">Delete</button>
+              </li>
+            `).join('')}
+          </ul>
+        ` : '';
+        if (history.length > 0) {
+            gsap.fromTo(historyEl.querySelectorAll('.attendance-history-item'), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.05, ease: "power1.out" });
+        }
+      }
+    }
+
+    function deleteAttendance(index, buttonElement) {
+        console.log('deleteAttendance called for index:', index, buttonElement);
+        animateButtonClick(buttonElement); // Animate the clicked button
+        const listItem = buttonElement.closest('.attendance-history-item');
+        if (listItem) {
+            gsap.to(listItem, { opacity: 0, x: 50, height: 0, padding: 0, margin: 0, duration: 0.3, ease: "power1.in", onComplete: () => {
+                const history = JSON.parse(localStorage.getItem('attendanceHistory')) || [];
+                history.splice(index, 1);
+                localStorage.setItem('attendanceHistory', JSON.stringify(history));
+                renderAttendanceHistory();
+            }});
+        } else {
+            // Fallback
+            const history = JSON.parse(localStorage.getItem('attendanceHistory')) || [];
+            history.splice(index, 1);
+            localStorage.setItem('attendanceHistory', JSON.stringify(history));
+            renderAttendanceHistory();
+        }
+    }
+
+    // Song Recommender
+    function showSongRecommender() {
+        console.log('showSongRecommender called');
+        const mainContent = document.getElementById('main-content-area');
+        const moviesAndSongs = {
+            'Sholay (1975)': {
+                'Bollywood Classic': [
+                    { title: 'Yeh Dosti Hum Nahin Todenge', artist: 'Kishore Kumar, Manna Dey' },
+                    { title: 'Mehbooba Mehbooba', artist: 'R.D. Burman' },
+                    { title: 'Holi Ke Din', artist: 'Kishore Kumar, Lata Mangeshkar' },
+                    { title: 'Koi Haseena', artist: 'Kishore Kumar, Hema Malini' }
+                ]
+            },
+            'Dilwale Dulhania Le Jayenge (1995)': {
+                'Bollywood Romantic': [
+                    { title: 'Tujhe Dekha To', artist: 'Lata Mangeshkar, Kumar Sanu' },
+                    { title: 'Mere Khwabon Mein', artist: 'Lata Mangeshkar' },
+                    { title: 'Ho Gaya Hai Tujhko To Pyar Sajna', artist: 'Lata Mangeshkar, Udit Narayan' },
+                    { title: 'Zara Sa Jhoom Loon Main', artist: 'Asha Bhosle, Abhijeet Bhattacharya' },
+                    { title: 'Ruk Ja O Dil Deewane', artist: 'Udit Narayan' }
+                ]
+            },
+            'Lagaan (2001)': {
+                'Bollywood Patriotic': [
+                    { title: 'Mitwa', artist: 'Sukhwinder Singh, Alka Yagnik, Srinivas, Udit Narayan' },
+                    { title: 'Radha Kaise Na Jale', artist: 'Asha Bhosle, Udit Narayan, Vaishali Samant' },
+                    { title: 'O Rey Chhori', artist: 'Udit Narayan, Alka Yagnik, Sukhwinder Singh' },
+                    { title: 'Ghanan Ghanan', artist: 'Udit Narayan, Sukhwinder Singh, Alka Yagnik, Shankar Mahadevan, Shaan' }
+                ]
+            },
+            'Rang De Basanti (2006)': {
+                'Bollywood Youth/Patriotic': [
+                    { title: 'Rang De Basanti', artist: 'Daler Mehndi, K. S. Chithra' },
+                    { title: 'Tu Bin Bataye', artist: 'Naresh Iyer, Madhushree' },
+                    { title: 'Khalbali', artist: 'A.R. Rahman, Mohammed Aslam, Nacim' },
+                    { title: 'Luka Chuppi', artist: 'Lata Mangeshkar, A.R. Rahman' }
+                ]
+            },
+            'Jodhaa Akbar (2008)': {
+                'Bollywood Historical/Romantic': [
+                    { title: 'Jashn-E-Baharaa', artist: 'Javed Ali' },
+                    { title: 'Kehne Ko Jashn-E-Baharaa', artist: 'A.R. Rahman' },
+                    { title: 'Khwaja Mere Khwaja', artist: 'A.R. Rahman' },
+                    { title: 'Azeem-O-Shaan Shahenshah', artist: 'Mohammed Aslam, Bonnie Chakravarty' }
+                ]
+            },
+            'Barfi! (2012)': {
+                'Bollywood Quirky/Romantic': [
+                    { title: 'Main Kya Karoon', artist: 'Mohit Chauhan' },
+                    { title: 'Phir Le Aya Dil', artist: 'Arijit Singh' },
+                    { title: 'Aashiyan', artist: 'Shreya Ghoshal, Nikhil Paul George' },
+                    { title: 'Saawali Si Raat', artist: 'Arijit Singh' }
+                ]
+            },
+            'Rockstar (2011)': {
+                'Bollywood Musical/Romantic': [
+                    { title: 'Sadda Haq', artist: 'Mohit Chauhan' },
+                    { title: 'Nadaan Parindey', artist: 'A.R. Rahman, Mohit Chauhan' },
+                    { title: 'Kun Faya Kun', artist: 'A.R. Rahman, Mohit Chauhan, Javed Ali' },
+                    { title: 'Jo Bhi Main', artist: 'Mohit Chauhan' }
+                ]
+            },
+            'Bajirao Mastani (2015)': {
+                'Bollywood Historical/Romantic': [
+                    { title: 'Deewani Mastani', artist: 'Shreya Ghoshal' },
+                    { title: 'Pinga', artist: 'Shreya Ghoshal, Vaishali Made' },
+                    { title: 'Malhari', artist: 'Vishal Dadlani' },
+                    { title: 'Aayat', artist: 'Arijit Singh' }
+                ]
+            },
+            'Padmaavat (2018)': {
+                'Bollywood Historical/Epic': [
+                    { title: 'Ghoomar', artist: 'Shreya Ghoshal, Swaroop Khan' },
+                    { title: 'Binte Dil', artist: 'Arijit Singh' },
+                    { title: 'Khalibali', artist: 'Shivam Pathak' }
+                ]
+            },
+            'Gully Boy (2019)': {
+                'Bollywood Hip Hop/Drama': [
+                    { title: 'Apna Time Aayega', artist: 'Ranveer Singh' },
+                    { title: 'Mere Gully Mein', artist: 'Ranveer Singh, Siddhant Chaturvedi, DIVINE' },
+                    { title: 'Doori', artist: 'Ranveer Singh' },
+                    { title: 'Kab Se Kab Tak', artist: 'Ranveer Singh, Vibha Saraf' }
+                ]
+            },
+            'Kabir Singh (2019)': {
+                'Bollywood Romantic/Drama': [
+                    { title: 'Bekhayali', artist: 'Sachet Tandon' },
+                    { title: 'Kaise Hua', artist: 'Vishal Mishra' },
+                    { title: 'Tujhe Kitna Chahne Lage', artist: 'Arijit Singh' },
+                    { title: 'Tera Ban Jaunga', artist: 'Akhil Sachdeva, Tulsi Kumar' }
+                ]
+            },
+            'Pushpa: The Rise (2021)': {
+                'Telugu Action/Drama': [
+                    { title: 'Oo Antava Oo Oo Antava', artist: 'Indravathi Chauhan' },
+                    { title: 'Srivalli', artist: 'Sid Sriram' },
+                    { title: 'Saami Saami', artist: 'Mounika Yadav' },
+                    { title: 'Eyy Bidda Ye Mera Adda', artist: 'Nakash Aziz' }
+                ]
+            },
+            'RRR (2022)': {
+                'Telugu Action/Epic': [
+                    { title: 'Naatu Naatu', artist: 'Rahul Sipligunj, Kaala Bhairava' },
+                    { title: 'Komuram Bheemudo', artist: 'Kaala Bhairava' },
+                    { title: 'Dosti', artist: 'Amit Trivedi, M. M. Keeravani' },
+                    { title: 'Janani', artist: 'M. M. Keeravani' }
+                ]
+            },
+            'K.G.F: Chapter 2 (2022)': {
+                'Kannada Action/Thriller': [
+                    { title: 'Toofan', artist: 'Ravi Basrur' },
+                    { title: 'Gagana Nee', artist: 'Suchith Suresan' },
+                    { title: 'Mehabooba', artist: 'Ananya Bhat' }
+                ]
+            },
+            'Brahmastra Part One: Shiva (2022)': {
+                'Bollywood Fantasy/Adventure': [
+                    { title: 'Kesariya', artist: 'Arijit Singh' },
+                    { title: 'Deva Deva', artist: 'Arijit Singh, Jonita Gandhi' },
+                    { title: 'Rasiya', artist: 'Shreya Ghoshal, Tushar Joshi' }
+                ]
+            },
+            'Pathaan (2023)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Besharam Rang', artist: 'Shilpa Rao, Caralisa Monteiro, Vishal Dadlani, Shekhar Ravjiani' },
+                    { title: 'Jhoome Jo Pathaan', artist: 'Arijit Singh, Sukriti Kakar, Vishal Dadlani, Shekhar Ravjiani' }
+                ]
+            },
+            'Jawan (2023)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Zinda Banda', artist: 'Anirudh Ravichander' },
+                    { title: 'Chaleya', artist: 'Arijit Singh, Shilpa Rao' },
+                    { title: 'Not Ramaiya Vastavaiya', artist: 'Anirudh Ravichander, Vishal Dadlani, Shekhar Ravjiani' }
+                ]
+            },
+            'Animal (2023)': {
+                'Bollywood Action/Drama': [
+                    { title: 'Arjan Vailly', artist: 'Bhupinder Babbal' },
+                    { title: 'Hua Main', artist: 'Raghav Chaitanya' },
+                    { title: 'Pehle Bhi Main', artist: 'Vishal Mishra' }
+                ]
+            },
+            'Dunki (2023)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Lutt Putt Gaya', artist: 'Arijit Singh' },
+                    { title: 'Nikle The Kabhi Hum Ghar Se', artist: 'Sonu Nigam' },
+                    { title: 'O Maahi', artist: 'Arijit Singh' }
+                ]
+            },
+            'Salaar: Part 1 – Ceasefire (2023)': {
+                'Telugu Action/Thriller': [
+                    { title: 'Sooreede', artist: 'Harini Ivaturi' },
+                    { title: 'Prathi Gaajuvai', artist: 'Ravi Basrur' }
+                ]
+            },
+            'Fighter (2024)': {
+                'Bollywood Action/Patriotic': [
+                    { title: 'Sher Khul Gaye', artist: 'Vishal Dadlani, Shekhar Ravjiani, Ash King, Shilpa Rao' },
+                    { title: 'Ishq Jaisa Kuch', artist: 'Vishal Dadlani, Shekhar Ravjiani, Shilpa Rao, Mellow D' }
+                ]
+            },
+            'Kalki 2898 AD (2024)': {
+                'Telugu Sci-Fi/Action': [
+                    { title: 'Bhairava Anthem', artist: 'Diljit Dosanjh, Santosh Narayanan' }
+                ]
+            },
+            'Pushpa 2: The Rule (2024)': {
+                'Telugu Action/Drama': [
+                    { title: 'Pushpa Pushpa', artist: 'Devi Sri Prasad' }
+                ]
+            },
+            'Bhool Bhulaiyaa 2 (2022)': {
+                'Bollywood Horror Comedy': [
+                    { title: 'Bhool Bhulaiyaa 2 Title Track', artist: 'Pritam, Neeraj Sridhar' },
+                    { title: 'De Taali', artist: 'Yo Yo Honey Singh, Armaan Malik' }
+                ]
+            },
+            'Drishyam 2 (2022)': {
+                'Bollywood Thriller': [
+                    { title: 'Sahi Galat', artist: 'Devi Sri Prasad' }
+                ]
+            },
+            'Vikram (2022)': {
+                'Tamil Action/Thriller': [
+                    { title: 'Pathala Pathala', artist: 'Anirudh Ravichander, Kamal Haasan' },
+                    { title: 'Porkanda Singam', artist: 'Ravi G' }
+                ]
+            },
+            'Ponniyin Selvan: I (2022)': {
+                'Tamil Historical/Drama': [
+                    { title: 'Ponni Nadhi', artist: 'A.R. Rahman, A.R. Reihana, Bamba Bakya' },
+                    { title: 'Chola Chola', artist: 'A.R. Rahman, Vishal Dadlani, Swetha Mohan' }
+                ]
+            },
+            'Kantara (2022)': {
+                'Kannada Action/Thriller': [
+                    { title: 'Varaha Roopam', artist: 'Sai Vignesh' },
+                    { title: 'Singara Siriye', artist: 'Vijay Prakash, Ananya Bhat' }
+                ]
+            },
+            'KGF: Chapter 1 (2018)': {
+                'Kannada Action/Thriller': [
+                    { title: 'Gali Gali', artist: 'Neha Kakkar, Monali Thakur, Tulsi Kumar' },
+                    { title: 'Dheera Dheera', artist: 'Ananya Bhat' }
+                ]
+            },
+            'Baahubali: The Beginning (2015)': {
+                'Telugu Epic/Action': [
+                    { title: 'Manohari', artist: 'Mohana Bhogaraju, Revanth' },
+                    { title: 'Dhivara', artist: 'Ramya Behara, Deepu' }
+                ]
+            },
+            'Baahubali 2: The Conclusion (2017)': {
+                'Telugu Epic/Action': [
+                    { title: 'Saahore Baahubali', artist: 'Daler Mehndi, M. M. Keeravani' },
+                    { title: 'Veera Vaahini', artist: 'M. M. Keeravani' }
+                ]
+            },
+            'Dangal (2016)': {
+                'Bollywood Sports/Drama': [
+                    { title: 'Dangal Title Track', artist: 'Daler Mehndi' },
+                    { title: 'Haanikaarak Bapu', artist: 'Sarwar Khan, Sartaz Khan Barna' }
+                ]
+            },
+            'Sanju (2018)': {
+                'Bollywood Biopic/Drama': [
+                    { title: 'Kar Har Maidaan Fateh', artist: 'Sukhwinder Singh, Shreya Ghoshal' },
+                    { title: 'Rubaroo', artist: 'Papon' }
+                ]
+            },
+            'Uri: The Surgical Strike (2019)': {
+                'Bollywood Action/Patriotic': [
+                    { title: 'Challa (Main Lad Jaana)', artist: 'Romy, Vivek Hariharan, Shashwat Sachdev' },
+                    { title: 'Jagga Jiteya', artist: 'Daler Mehndi, Dee MC, Shashwat Sachdev' }
+                ]
+            },
+            'War (2019)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Ghungroo', artist: 'Arijit Singh, Shilpa Rao' },
+                    { title: 'Jai Jai Shivshankar', artist: 'Vishal Dadlani, Benny Dayal' }
+                ]
+            },
+            'Good Newwz (2019)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Chandigarh Mein', artist: 'Badshah, Harrdy Sandhu, Lisa Mishra, Asees Kaur' },
+                    { title: 'Sauda Khara Khara', artist: 'Diljit Dosanjh, Sukhbir, Dhvani Bhanushali' }
+                ]
+            },
+            'Tanhaji (2020)': {
+                'Bollywood Historical/Action': [
+                    { title: 'Shankara Re Shankara', artist: 'Mehul Vyas' },
+                    { title: 'Ghamand Kar', artist: 'Sachet Tandon' }
+                ]
+            },
+            'Sooryavanshi (2021)': {
+                'Bollywood Action/Comedy': [
+                    { title: 'Mere Yaaraa', artist: 'Arijit Singh, Neeti Mohan' },
+                    { title: 'Najaa', artist: 'Pav Dharia, Nikhita Gandhi' }
+                ]
+            },
+            '83 (2021)': {
+                'Bollywood Sports/Drama': [
+                    { title: 'Lehra Do', artist: 'Arijit Singh' },
+                    { title: 'Jeetega Saara India', artist: 'Pritam, Ranveer Singh' }
+                ]
+            },
+            'Gangubai Kathiawadi (2022)': {
+                'Bollywood Biographical/Drama': [
+                    { title: 'Dholida', artist: 'Janhvi Shrimankar, Shail Hada' },
+                    { title: 'Jab Saiyaan', artist: 'Shreya Ghoshal' }
+                ]
+            },
+            'Bhool Bhulaiyaa (2007)': {
+                'Bollywood Horror Comedy': [
+                    { title: 'Bhool Bhulaiyaa', artist: 'Neeraj Sridhar' },
+                    { title: 'Mere Dholna', artist: 'Shreya Ghoshal, M. G. Sreekumar' }
+                ]
+            },
+            'Om Shanti Om (2007)': {
+                'Bollywood Romantic/Drama': [
+                    { title: 'Deewangi Deewangi', artist: 'Shaan, Udit Narayan, Shreya Ghoshal, Sunidhi Chauhan, Rahul Vaidya' },
+                    { title: 'Main Agar Kahoon', artist: 'Sonu Nigam, Shreya Ghoshal' }
+                ]
+            },
+            'Jab We Met (2007)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Mauja Hi Mauja', artist: 'Mika Singh' },
+                    { title: 'Tum Se Hi', artist: 'Mohit Chauhan' }
+                ]
+            },
+            'Ghajini (2008)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Guzarish', artist: 'Javed Ali, Sonu Nigam' },
+                    { title: 'Kaise Mujhe', artist: 'Benny Dayal, Shreya Ghoshal' }
+                ]
+            },
+            '3 Idiots (2009)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'All Izz Well', artist: 'Sonu Nigam, Shaan, Swanand Kirkire' },
+                    { title: 'Give Me Some Sunshine', artist: 'Suraj Jagan, Sharman Joshi' }
+                ]
+            },
+            'My Name Is Khan (2010)': {
+                'Bollywood Romantic Drama': [
+                    { title: 'Tere Naina', artist: 'Shafqat Amanat Ali' },
+                    { title: 'Noor-e-Khuda', artist: 'Adnan Sami, Shankar Mahadevan, Shreya Ghoshal' }
+                ]
+            },
+            'Dabangg (2010)': {
+                'Bollywood Action/Comedy': [
+                    { title: 'Munni Badnaam Hui', artist: 'Mamta Sharma, Aishwarya Nigam' },
+                    { title: 'Tere Mast Mast Do Nain', artist: 'Rahat Fateh Ali Khan, Shreya Ghoshal' }
+                ]
+            },
+            'Zindagi Na Milegi Dobara (2011)': {
+                'Bollywood Road Trip/Drama': [
+                    { title: 'Senorita', artist: 'Farhan Akhtar, Hrithik Roshan, Abhay Deol, Maria del Mar Fernández' },
+                    { title: 'Khaabon Ke Parindey', artist: 'Mohit Chauhan, Alyssa Mendonsa' }
+                ]
+            },
+            'Agneepath (2012)': {
+                'Bollywood Action/Drama': [
+                    { title: 'Chikni Chameli', artist: 'Shreya Ghoshal' },
+                    { title: 'Deva Shree Ganesha', artist: 'Ajay Gogavale' }
+                ]
+            },
+            'Ek Tha Tiger (2012)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Mashallah', artist: 'Wajid, Shreya Ghoshal' },
+                    { title: 'Lapata', artist: 'K.K., Palak Muchhal' }
+                ]
+            },
+            'Yeh Jawaani Hai Deewani (2013)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Balam Pichkari', artist: 'Vishal Dadlani, Shalmali Kholgade' },
+                    { title: 'Kabira', artist: 'Tochi Raina, Rekha Bhardwaj' }
+                ]
+            },
+            'Chennai Express (2013)': {
+                'Bollywood Action Comedy': [
+                    { title: 'Lungi Dance', artist: 'Yo Yo Honey Singh' },
+                    { title: 'Titli', artist: 'Chinmayi Sripaada, Gopi Sunder' }
+                ]
+            },
+            'Krrish 3 (2013)': {
+                'Bollywood Sci-Fi/Action': [
+                    { title: 'Raghupati Raghav', artist: 'Neeraj Shridhar, Monali Thakur' },
+                    { title: 'God Allah Aur Bhagwan', artist: 'Sonu Nigam, Shreya Ghoshal' }
+                ]
+            },
+            'PK (2014)': {
+                'Bollywood Satire/Comedy': [
+                    { title: 'Chaar Kadam', artist: 'Shaan, Shreya Ghoshal' },
+                    { title: 'Love Is A Waste Of Time', artist: 'Sonu Nigam, Shreya Ghoshal' }
+                ]
+            },
+            'Bajrangi Bhaijaan (2015)': {
+                'Bollywood Drama': [
+                    { title: 'Selfie Le Le Re', artist: 'Vishal Dadlani, Nakash Aziz, Pritam' },
+                    { title: 'Tu Jo Mila', artist: 'K.K.' }
+                ]
+            },
+            'Sultan (2016)': {
+                'Bollywood Sports/Drama': [
+                    { title: 'Baby Ko Bass Pasand Hai', artist: 'Vishal Dadlani, Shalmali Kholgade, Ishita, Badshah' },
+                    { title: 'Jag Ghoomeya', artist: 'Rahat Fateh Ali Khan' }
+                ]
+            },
+            'Tiger Zinda Hai (2017)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Swag Se Swagat', artist: 'Vishal Dadlani, Neha Bhasin' }
+                ]
+            },
+            'Simmba (2018)': {
+                'Bollywood Action/Comedy': [
+                    { title: 'Aankh Marey', artist: 'Neha Kakkar, Mika Singh, Kumar Sanu' },
+                    { title: 'Tere Bin', artist: 'Rahat Fateh Ali Khan, Asees Kaur, Tanishk Bagchi' }
+                ]
+            },
+            'War (2019)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Ghungroo', artist: 'Arijit Singh, Shilpa Rao' },
+                    { title: 'Jai Jai Shivshankar', artist: 'Vishal Dadlani, Benny Dayal' }
+                ]
+            },
+            'Kabir Singh (2019)': {
+                'Bollywood Romantic/Drama': [
+                    { title: 'Bekhayali', artist: 'Sachet Tandon' },
+                    { title: 'Kaise Hua', artist: 'Vishal Mishra' }
+                ]
+            },
+            'Bharat (2019)': {
+                'Bollywood Drama': [
+                    { title: 'Slow Motion', artist: 'Vishal Dadlani, Shreya Ghoshal, Nakash Aziz' },
+                    { title: 'Chashni', artist: 'Vishal Dadlani, Shekhar Ravjiani, Abhijeet Srivastava' }
+                ]
+            },
+            'Dabangg 3 (2019)': {
+                'Bollywood Action/Comedy': [
+                    { title: 'Munna Badnaam Hua', artist: 'Badshah, Kamaal Khan, Mamta Sharma' },
+                    { title: 'Hud Hud Dabangg', artist: 'Divya Kumar, Shabab Sabri, Sajid Khan' }
+                ]
+            },
+            'Street Dancer 3D (2020)': {
+                'Bollywood Dance': [
+                    { title: 'Garmi', artist: 'Badshah, Neha Kakkar' },
+                    { title: 'Muqabla', artist: 'Yash Narvekar, Parampara Thakur' }
+                ]
+            },
+            'Baaghi 3 (2020)': {
+                'Bollywood Action': [
+                    { title: 'Dus Bahane 2.0', artist: 'Vishal & Shekhar, KK, Shaan, Tulsi Kumar' },
+                    { title: 'Bhankas', artist: 'Bappi Lahiri, Dev Negi, Jonita Gandhi' }
+                ]
+            },
+            'Shershaah (2021)': {
+                'Bollywood Biographical/War': [
+                    { title: 'Raataan Lambiyan', artist: 'Jubin Nautiyal, Asees Kaur' },
+                    { title: 'Ranjha', artist: 'B Praak, Jasleen Royal' }
+                ]
+            },
+            'Mimi (2021)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Param Sundari', artist: 'Shreya Ghoshal' },
+                    { title: 'Rihaayi De', artist: 'A.R. Rahman' }
+                ]
+            },
+            'Atrangi Re (2021)': {
+                'Bollywood Romantic/Fantasy': [
+                    { title: 'Chaka Chak', artist: 'Shreya Ghoshal' },
+                    { title: 'Rait Zara Si', artist: 'Arijit Singh, Shashaa Tirupati' }
+                ]
+            },
+            'Bhoomi (2017)': {
+                'Bollywood Action/Drama': [
+                    { title: 'Trippy Trippy', artist: 'Neha Kakkar, Badshah, Benny Dayal, Brijesh Shandilya' }
+                ]
+            },
+            'Raees (2017)': {
+                'Bollywood Action/Crime': [
+                    { title: 'Laila Main Laila', artist: 'Pawni Pandey' },
+                    { title: 'Zaalima', artist: 'Arijit Singh, Harshdeep Kaur' }
+                ]
+            },
+            'Badrinath Ki Dulhania (2017)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Badri Ki Dulhania', artist: 'Dev Negi, Neha Kakkar, Monali Thakur, Ikka' },
+                    { title: 'Humsafar', artist: 'Akhil Sachdeva' }
+                ]
+            },
+            'Newton (2017)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Chal Tu Apna Kaam Kar', artist: 'Amit Trivedi, Rahul Pandey' }
+                ]
+            },
+            'Hindi Medium (2017)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Suit Suit', artist: 'Guru Randhawa, Arjun' }
+                ]
+            },
+            'Secret Superstar (2017)': {
+                'Bollywood Musical/Drama': [
+                    { title: 'Main Kaun Hoon', artist: 'Meghna Mishra' },
+                    { title: 'Nachdi Phira', artist: 'Meghna Mishra' }
+                ]
+            },
+            'Golmaal Again (2017)': {
+                'Bollywood Comedy/Horror': [
+                    { title: 'Maine Tujhko Deksa', artist: 'Prakriti Kakar, Neeraj Sridhar' }
+                ]
+            },
+            'Tiger Zinda Hai (2017)': {
+                'Bollywood Action/Thriller': [
+                    { title: 'Swag Se Swagat', artist: 'Vishal Dadlani, Neha Bhasin' }
+                ]
+            },
+            'Pad Man (2018)': {
+                'Bollywood Biographical/Drama': [
+                    { title: 'Aaj Se Teri', artist: 'Arijit Singh' }
+                ]
+            },
+            'Sonu Ke Titu Ki Sweety (2018)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Bom Diggy Diggy', artist: 'Zack Knight, Jasmin Walia' },
+                    { title: 'Dil Chori', artist: 'Yo Yo Honey Singh, Simar Kaur, Ishers' }
+                ]
+            },
+            'Raazi (2018)': {
+                'Bollywood Spy Thriller': [
+                    { title: 'Dilbaro', artist: 'Harshdeep Kaur, Vibha Saraf, Shankar Mahadevan' },
+                    { title: 'Ae Watan', artist: 'Arijit Singh' }
+                ]
+            },
+            'Stree (2018)': {
+                'Bollywood Horror Comedy': [
+                    { title: 'Milegi Milegi', artist: 'Mika Singh' }
+                ]
+            },
+            'Andhadhun (2018)': {
+                'Bollywood Black Comedy/Thriller': [
+                    { title: 'Naina Da Kya Kasoor', artist: 'Amit Trivedi' }
+                ]
+            },
+            'Badhaai Ho (2018)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Badhaaiyan Tenu', artist: 'Brijesh Shandilya, Romy, Jordan' }
+                ]
+            },
+            'Kedarnath (2018)': {
+                'Bollywood Romantic Drama': [
+                    { title: 'Namo Namo', artist: 'Amit Trivedi' }
+                ]
+            },
+            'Total Dhamaal (2019)': {
+                'Bollywood Comedy': [
+                    { title: 'Paisa Yeh Paisa', artist: 'Dev Negi, Subhro J Ganguly, Arpita Chakraborty' }
+                ]
+            },
+            'Luka Chuppi (2019)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Coca Cola', artist: 'Tony Kakkar, Neha Kakkar' },
+                    { title: 'Poster Lagwa Do', artist: 'Mika Singh, Sunanda Sharma' }
+                ]
+            },
+            'Kalank (2019)': {
+                'Bollywood Period Drama': [
+                    { title: 'Ghar More Pardesiya', artist: 'Shreya Ghoshal, Vaishali Mhade' },
+                    { title: 'Kalank Title Track', artist: 'Arijit Singh' }
+                ]
+            },
+            'Student Of The Year 2 (2019)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'The Jawaani Song', artist: 'Vishal Dadlani, Payal Dev' }
+                ]
+            },
+            'De De Pyaar De (2019)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Vaddi Sharaban', artist: 'Sunidhi Chauhan, Navraj Hans' }
+                ]
+            },
+            'Dream Girl (2019)': {
+                'Bollywood Comedy': [
+                    { title: 'Radhe Radhe', artist: 'Amit Gupta' }
+                ]
+            },
+            'Housefull 4 (2019)': {
+                'Bollywood Comedy': [
+                    { title: 'Shaitan Ka Saala', artist: 'Sohail Sen, Vishal Dadlani' }
+                ]
+            },
+            'Bala (2019)': {
+                'Bollywood Comedy/Drama': [
+                    { title: 'Don\'t Be Shy Again', artist: 'Badshah, Shalmali Kholgade' }
+                ]
+            },
+            'Pati Patni Aur Woh (2019)': {
+                'Bollywood Romantic Comedy': [
+                    { title: 'Dheeme Dheeme', artist: 'Tony Kakkar, Neha Kakkar' }
+                ]
+            }
+        };
+
+        const allMovies = Object.keys(moviesAndSongs);
+
+        mainContent.innerHTML = `
+            <section class="song-recommender max-w-lg mx-auto p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4 text-center">Song Recommender 🎶</h2>
+                <p class="text-gray-600 text-sm mb-4 text-center">
+                    **Note:** Song audio sources are currently placeholders. For actual playback, replace 'src' URLs with your own hosted MP3 files.
+                </p>
+                <div class="mb-4">
+                    <label for="movie-select" class="block mb-2">Choose a Movie:</label>
+                    <select id="movie-select" class="w-full p-2 border rounded-lg" onchange="animateButtonClick(this); updateGenreAndSongList();">
+                        <option value="">--Select a Movie--</option>
+                        ${allMovies.map(movie => `<option value="${movie}">${movie}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="mb-4" id="genre-select-container" style="display: none;">
+                    <label for="genre-select" class="block mb-2">Choose a Genre:</label>
+                    <select id="genre-select" class="w-full p-2 border rounded-lg" onchange="animateButtonClick(this); updateSongList();">
+                        <option value="">--Select a Genre--</option>
+                    </select>
+                </div>
+                <div id="song-list" class="mt-4"></div>
+                <div class="button-group">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+
+        // Event listeners are now managed here, not directly in HTML for these selects
+        document.getElementById('movie-select').addEventListener('change', updateGenreAndSongList);
+        document.getElementById('genre-select').addEventListener('change', updateSongList);
+
+        gsap.from('.song-recommender', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+
+        function updateGenreAndSongList() {
+            console.log('updateGenreAndSongList called');
+            const selectedMovie = document.getElementById('movie-select').value;
+            const genreSelectContainer = document.getElementById('genre-select-container');
+            const genreSelect = document.getElementById('genre-select');
+            const songList = document.getElementById('song-list');
+
+            if (selectedMovie && moviesAndSongs[selectedMovie]) {
+                const genresForMovie = Object.keys(moviesAndSongs[selectedMovie]);
+                genreSelect.innerHTML = `<option value="">--Select a Genre--</option>` + 
+                                        genresForMovie.map(g => `<option value="${g}">${g}</option>`).join('');
+                gsap.fromTo(genreSelectContainer, { opacity: 0, height: 0 }, { opacity: 1, height: 'auto', duration: 0.3, ease: "power2.out", onComplete: () => {
+                    genreSelectContainer.style.display = 'block'; // Ensure display is block after animation
+                }});
+                songList.innerHTML = ''; // Clear songs when movie changes
+            } else {
+                gsap.to(genreSelectContainer, { opacity: 0, height: 0, duration: 0.3, ease: "power2.in", onComplete: () => {
+                    genreSelectContainer.style.display = 'none';
+                    genreSelect.innerHTML = `<option value="">--Select a Genre--</option>`;
+                    songList.innerHTML = '';
+                }});
+            }
+        }
+
+        function updateSongList() {
+            console.log('updateSongList called');
+            const selectedMovie = document.getElementById('movie-select').value;
+            const selectedGenre = document.getElementById('genre-select').value;
+            const songList = document.getElementById('song-list');
+            const placeholderAudioSrc = 'https://www.learningcontainer.com/wp-content/uploads/2020/02/Kalimba.mp3'; // Universal placeholder
+
+            if (selectedMovie && selectedGenre && moviesAndSongs[selectedMovie] && moviesAndSongs[selectedMovie][selectedGenre]) {
+                songList.innerHTML = moviesAndSongs[selectedMovie][selectedGenre].map(song => `
+                    <div class="mb-4 p-4 border rounded-lg song-item">
+                        <h4 class="text-lg font-semibold">${sanitizeInput(song.title)}</h4>
+                        <p class="text-gray-600">by ${sanitizeInput(song.artist)}</p>
+                        <audio controls src="${placeholderAudioSrc}"></audio>
+                    </div>
+                `).join('');
+                gsap.fromTo(songList.querySelectorAll('.song-item'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: "power2.out" });
+            } else {
+                songList.innerHTML = '';
+            }
+        }
+    }
+
+    // To-Do List
+    let editingTodoIndex = null; // To track which todo item is being edited
+
+    function showTodoList() {
+        console.log('showTodoList called');
+        const mainContent = document.getElementById('main-content-area');
+        mainContent.innerHTML = `
+            <section class="todo-list max-w-lg mx-auto p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4 text-center">To-Do List 📋</h2>
+                <div class="mb-4">
+                    <input type="text" id="todoInput" placeholder="Add a new task..." class="p-2 border rounded-lg w-full mb-2">
+                    <button id="addUpdateTodoBtn" onclick="addTodoItem(this);">Add Task</button>
+                </div>
+                <div class="button-group mb-4">
+                    <button onclick="filterTodos('all', this);">All</button>
+                    <button onclick="filterTodos('active', this);">Active</button>
+                    <button onclick="filterTodos('completed', this);">Completed</button>
+                    <button onclick="filterTodos('high', this);">High Priority</button>
+                    <button onclick="clearCompletedTodos(this);" class="bg-red-600">Clear Completed</button>
+                </div>
+                <div id="todo-list-container"></div>
+                <div class="button-group mt-4">
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        renderTodoList();
+        gsap.from('.todo-list', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+
+    function prioritizeTask(task) {
+      task = task.toLowerCase();
+      if (task.includes('urgent') || task.includes('deadline') || task.includes('now') || task.includes('important')) {
+        return 'priority-high';
+      }
+      if (task.includes('later') || task.includes('maybe') || task.includes('not urgent')) {
+        return 'priority-low';
+      }
+      return 'priority-medium';
+    }
+
+    function addTodoItem(buttonElement) {
+        console.log('addTodoItem called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const input = document.getElementById('todoInput');
+        const text = sanitizeInput(input.value.trim());
+        if (!text) {
+            showError('Task description cannot be empty!', 'todo-list');
+            return;
+        }
+
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+
+        if (editingTodoIndex !== null) {
+            // Update existing task
+            todos[editingTodoIndex].text = text;
+            todos[editingTodoIndex].priority = prioritizeTask(text); // Re-prioritize on edit
+            editingTodoIndex = null; // Reset editing state
+            document.getElementById('addUpdateTodoBtn').textContent = 'Add Task';
+        } else {
+            // Add new task
+            const priority = prioritizeTask(text);
+            todos.push({ text, completed: false, priority });
+        }
+        localStorage.setItem('todos', JSON.stringify(todos));
+        input.value = '';
+        renderTodoList();
+    }
+
+    function toggleTodoCompleted(index, element) {
+        console.log('toggleTodoCompleted called for index:', index, element);
+        // No button animation here, as it's on the span/text itself.
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        todos[index].completed = !todos[index].completed;
+        localStorage.setItem('todos', JSON.stringify(todos));
+        
+        // Animate the element directly
+        if (element) {
+            const listItem = element.closest('.todo-item');
+            if (listItem) {
+                if (todos[index].completed) {
+                    gsap.to(listItem, { textDecoration: 'line-through', opacity: 0.7, duration: 0.3, backgroundColor: 'var(--gray-100)' });
+                } else {
+                    gsap.to(listItem, { textDecoration: 'none', opacity: 1, duration: 0.3, backgroundColor: 'var(--card-bg)' });
+                }
+            }
+        }
+        // No need to re-render the whole list, just update the single item's class
+        // renderTodoList(); // Removed to prevent re-animation of all items
+    }
+
+    function editTodoItem(index, buttonElement) {
+        console.log('editTodoItem called for index:', index, buttonElement);
+        animateButtonClick(buttonElement);
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const todoToEdit = todos[index];
+        document.getElementById('todoInput').value = todoToEdit.text;
+        document.getElementById('addUpdateTodoBtn').textContent = 'Update Task';
+        editingTodoIndex = index; // Set the index of the task being edited
+    }
+
+    function deleteTodoItem(index, buttonElement) {
+        console.log('deleteTodoItem called for index:', index, buttonElement);
+        animateButtonClick(buttonElement);
+        const todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const listItem = buttonElement.closest('.todo-item');
+        if (listItem) {
+            gsap.to(listItem, { opacity: 0, x: 50, height: 0, padding: 0, margin: 0, duration: 0.3, ease: "power1.in", onComplete: () => {
+                todos.splice(index, 1);
+                localStorage.setItem('todos', JSON.stringify(todos));
+                renderTodoList(); // Re-render the list without the deleted item
+            }});
+        } else {
+            // Fallback if animation target not found
+            todos.splice(index, 1);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodoList();
+        }
+    }
+
+    function clearCompletedTodos(buttonElement) {
+        console.log('clearCompletedTodos called', buttonElement);
+        animateButtonClick(buttonElement);
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const completedItems = document.querySelectorAll('.todo-item.completed');
+
+        if (completedItems.length > 0) {
+            gsap.to(completedItems, { opacity: 0, x: 50, height: 0, padding: 0, margin: 0, duration: 0.3, stagger: 0.05, ease: "power1.in", onComplete: () => {
+                todos = todos.filter(todo => !todo.completed);
+                localStorage.setItem('todos', JSON.stringify(todos));
+                renderTodoList();
+            }});
+        } else {
+            todos = todos.filter(todo => !todo.completed);
+            localStorage.setItem('todos', JSON.stringify(todos));
+            renderTodoList();
+        }
+    }
+
+    let currentFilter = 'all'; // Default filter
+
+    function filterTodos(filter, buttonElement) {
+        console.log('filterTodos called with filter:', filter, buttonElement);
+        animateButtonClick(buttonElement);
+        currentFilter = filter;
+        renderTodoList();
+    }
+
+    function renderTodoList() {
+        console.log('renderTodoList called');
+        let todos = JSON.parse(localStorage.getItem('todos')) || [];
+        const container = document.getElementById('todo-list-container');
+        if (!container) return;
+
+        let filteredTodos = [];
+        if (currentFilter === 'active') {
+            filteredTodos = todos.filter(todo => !todo.completed);
+        } else if (currentFilter === 'completed') {
+            filteredTodos = todos.filter(todo => todo.completed);
+        } else if (currentFilter === 'high') {
+            filteredTodos = todos.filter(todo => todo.priority === 'priority-high');
+        } else {
+            filteredTodos = todos; // 'all' filter
+        }
+
+        container.innerHTML = filteredTodos.map((todo, index) => `
+            <div class="todo-item ${todo.completed ? 'completed' : ''} ${todo.priority}">
+                <span class="cursor-pointer" onclick="toggleTodoCompleted(${todos.indexOf(todo)}, this);">${sanitizeInput(todo.text)}</span>
+                <div class="button-group">
+                    <button class="bg-blue-600 text-white px-2 py-1 rounded-lg" onclick="editTodoItem(${todos.indexOf(todo)}, this);">Edit</button>
+                    <button class="bg-red-600 text-white px-2 py-1 rounded-lg" onclick="deleteTodoItem(${todos.indexOf(todo)}, this);">Delete</button>
+                </div>
+            </div>
+        `).join('');
+
+        // Animate newly rendered items
+        gsap.fromTo(container.querySelectorAll('.todo-item'), { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.05, ease: "power2.out" });
+    }
+
+    // Diet Planner
+    let editingMealData = null; // Stores { dayIndex, mealIndex } for editing
+
+    function showDietPlanner() {
+        console.log('showDietPlanner called');
+        const mainContent = document.getElementById('main-content-area');
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+        mainContent.innerHTML = `
+            <section class="diet-planner max-w-4xl mx-auto p-6 rounded-lg shadow-lg">
+                <h2 class="text-xl font-semibold mb-4 text-center">Diet Planner 🥗</h2>
+                <div class="project-grid" id="diet-planner-grid">
+                    ${days.map((day, dayIndex) => `
+                        <div class="day-card">
+                            <h3 class="font-semibold">${day}</h3>
+                            <div class="meals-list" id="meals-${day.toLowerCase()}"></div>
+                            <div class="font-bold mt-2">
+                                Calories: <span id="calories-${day.toLowerCase()}">0</span> kcal
+                            </div>
+                            <div class="font-bold">
+                                Protein: <span id="protein-${day.toLowerCase()}">0</span> g
+                            </div>
+                            <div class="mt-2">
+                                <button onclick="openMealModal('${day.toLowerCase()}', null, this);">Add Meal</button>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+                <div class="weekly-summary mt-6 p-4 rounded-lg bg-gray-100 dark:bg-gray-700 text-center">
+                    <h3 class="text-xl font-semibold mb-2">Weekly Summary</h3>
+                    <p class="font-bold">Total Calories: <span id="weeklyCalories">0</span> kcal</p>
+                    <p class="font-bold">Total Protein: <span id="weeklyProtein">0</span> g</p>
+                </div>
+                <div class="button-group mt-4">
+                    <button onclick="openCopyMealsModal(this);">Copy Meals</button>
+                    <button onclick="showProjects(); animateButtonClick(this);">Back to Home</button>
+                </div>
+            </section>
+        `;
+        renderDietPlan();
+        gsap.from('.diet-planner', { opacity: 0, y: 30, duration: 0.6, ease: "power2.out" });
+    }
+
+    function openMealModal(day = null, mealIndex = null, buttonElement = null) {
+        console.log('openMealModal called', {day, mealIndex, buttonElement});
+        if (buttonElement) animateButtonClick(buttonElement);
+
+        const mealModal = document.getElementById('mealModal');
+        const mealModalTitle = document.getElementById('mealModalTitle');
+        const mealNameInput = document.getElementById('mealNameInput');
+        const mealCaloriesInput = document.getElementById('mealCaloriesInput');
+        const mealProteinInput = document.getElementById('mealProteinInput');
+        const mealTypeInput = document.getElementById('mealTypeInput');
+        const saveMealBtn = document.getElementById('saveMealBtn');
+
+        if (!mealModal || !mealModalTitle || !mealNameInput || !mealCaloriesInput || !mealProteinInput || !mealTypeInput || !saveMealBtn) {
+            console.error('One or more meal modal elements not found.');
+            return;
+        }
+
+        mealModal.classList.remove('hidden');
+        mealModal.classList.add('active'); // Add active class for GSAP and display: flex
+        gsap.fromTo(mealModal, { opacity: 0, scale: 0.9, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+
+        if (day !== null && mealIndex !== null) {
+            // Editing existing meal
+            const meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+            const dayIndex = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].indexOf(day);
+            
+            // Ensure dayIndex and mealIndex are valid before accessing
+            if (dayIndex === -1 || !meals[dayIndex] || !meals[dayIndex][mealIndex]) {
+                console.error(`Invalid day or meal index for editing: Day ${day}, Meal Index ${mealIndex}`);
+                showError('Could not find meal to edit.', 'modal-content');
+                closeModal('mealModal');
+                return;
+            }
+
+            const mealToEdit = meals[dayIndex][mealIndex];
+
+            mealModalTitle.textContent = 'Edit Meal';
+            mealNameInput.value = mealToEdit.name;
+            mealCaloriesInput.value = mealToEdit.calories;
+            mealProteinInput.value = mealToEdit.protein;
+            mealTypeInput.value = mealToEdit.type || 'Breakfast'; // Default if type not set
+            saveMealBtn.onclick = () => saveMeal(saveMealBtn, dayIndex, mealIndex); // Pass dayIndex for editing
+        } else {
+            // Adding new meal
+            mealModalTitle.textContent = 'Add Meal';
+            mealNameInput.value = '';
+            mealCaloriesInput.value = '';
+            mealProteinInput.value = '';
+            mealTypeInput.value = 'Breakfast'; // Default for new meal
+            saveMealBtn.onclick = () => saveMeal(saveMealBtn, day); // Pass the day string for new meals
+        }
+    }
+
+    function saveMeal(buttonElement = null, dayOrDayIndex, mealIndex = null) {
+        console.log('saveMeal called', {buttonElement, dayOrDayIndex, mealIndex});
+        if (buttonElement) animateButtonClick(buttonElement);
+
+        const mealName = sanitizeInput(document.getElementById('mealNameInput').value.trim());
+        const calories = parseInt(document.getElementById('mealCaloriesInput').value);
+        const protein = parseInt(document.getElementById('mealProteinInput').value);
+        const mealType = document.getElementById('mealTypeInput').value;
+
+        if (!mealName || isNaN(calories) || isNaN(protein) || calories < 0 || protein < 0) {
+            showError('Please enter valid meal name, and non-negative calories/protein!', 'modal-content');
+            return;
+        }
+
+        let meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+        // Initialize empty arrays for each day if they don't exist
+        for(let i=0; i<7; i++) {
+            if (!meals[i]) meals[i] = [];
+        }
+
+        let targetDayIndex;
+
+        if (mealIndex !== null) { // Editing existing meal, dayOrDayIndex is the dayIndex
+            targetDayIndex = dayOrDayIndex;
+            meals[targetDayIndex][mealIndex] = { name: mealName, calories, protein, type: mealType };
+        } else { // Adding new meal, dayOrDayIndex is the day string
+            targetDayIndex = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].indexOf(dayOrDayIndex);
+            if (targetDayIndex === -1) {
+                console.error('Invalid day for adding meal:', dayOrDayIndex);
+                showError('Invalid day for adding meal!', 'modal-content');
+                return;
+            }
+            meals[targetDayIndex].push({ name: mealName, calories, protein, type: mealType });
+        }
+
+        localStorage.setItem('meals', JSON.stringify(meals));
+        closeModal('mealModal');
+        renderDietPlan();
+    }
+
+    function renderDietPlan() {
+        console.log('renderDietPlan called');
+        const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+        const meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+
+        let weeklyTotalCalories = 0;
+        let weeklyTotalProtein = 0;
+
+        days.forEach((day, index) => {
+            const mealsList = document.getElementById(`meals-${day}`);
+            if (!mealsList) {
+                console.warn(`Meals list container for ${day} not found.`);
+                return;
+            }
+
+            const dayMeals = meals[index] || [];
+            let totalCalories = 0;
+            let totalProtein = 0;
+
+            const mealsByType = {
+                'Breakfast': [], 'Lunch': [], 'Dinner': [], 'Snack': []
+            };
+
+            dayMeals.forEach(meal => {
+                mealsByType[meal.type || 'Snack'].push(meal); // Default to Snack if type is missing
+                totalCalories += meal.calories;
+                totalProtein += meal.protein;
+            });
+
+            let dayHtml = '';
+            for (const type in mealsByType) {
+                if (mealsByType[type].length > 0) {
+                    dayHtml += `<h4 class="font-semibold text-sm mt-2">${type}</h4>`;
+                    dayHtml += mealsByType[type].map((meal, mealIndexInType) => {
+                        // Find original index in the full dayMeals array
+                        const originalIndex = dayMeals.findIndex(m => m === meal);
+                        return `
+                            <div class="meal-card p-2 rounded diet-meal-item">
+                                <p>${sanitizeInput(meal.name)}</p>
+                                <p class="text-xs">(${meal.calories} kcal, ${meal.protein}g protein)</p>
+                                <div class="button-group mt-1">
+                                    <button onclick="openMealModal('${day}', ${originalIndex}, this);" class="bg-blue-600 text-white text-xs px-1 py-0.5 rounded">Edit</button>
+                                    <button onclick="removeMeal('${day}', ${originalIndex}, this);" class="bg-red-600 text-white text-xs px-1 py-0.5 rounded">Remove</button>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                }
+            }
+            mealsList.innerHTML = dayHtml;
+            
+            // Animate newly added meal cards
+            gsap.fromTo(mealsList.querySelectorAll('.diet-meal-item'), { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.05, ease: "power1.out" });
+
+
+            const caloriesEl = document.getElementById(`calories-${day}`);
+            const proteinEl = document.getElementById(`protein-${day}`);
+            if (caloriesEl) caloriesEl.textContent = totalCalories;
+            if (proteinEl) proteinEl.textContent = totalProtein;
+
+            weeklyTotalCalories += totalCalories;
+            weeklyTotalProtein += totalProtein;
+        });
+
+        const weeklyCaloriesEl = document.getElementById('weeklyCalories');
+        const weeklyProteinEl = document.getElementById('weeklyProtein');
+        if (weeklyCaloriesEl) {
+            // Animate the number change
+            gsap.to(weeklyCaloriesEl, {
+                textContent: weeklyTotalCalories,
+                duration: 0.5,
+                ease: "power1.out",
+                snap: { textContent: 1 }, // Snap to integer values during animation
+                onUpdate: function() {
+                    weeklyCaloriesEl.textContent = Math.round(weeklyCaloriesEl.textContent); // Ensure integer display
+                }
+            });
+        }
+        if (weeklyProteinEl) {
+            // Animate the number change
+            gsap.to(weeklyProteinEl, {
+                textContent: weeklyTotalProtein,
+                duration: 0.5,
+                ease: "power1.out",
+                snap: { textContent: 1 }, // Snap to integer values during animation
+                onUpdate: function() {
+                    weeklyProteinEl.textContent = Math.round(weeklyProteinEl.textContent); // Ensure integer display
+                }
+            });
+        }
+    }
+
+    function removeMeal(day, mealIndex, buttonElement) {
+        console.log('removeMeal called for day:', day, 'index:', mealIndex, buttonElement);
+        animateButtonClick(buttonElement);
+        const meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+        const dayIndex = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'].indexOf(day);
+        
+        const listItem = buttonElement.closest('.diet-meal-item');
+        if (listItem && meals[dayIndex]) {
+            gsap.to(listItem, { opacity: 0, x: 50, height: 0, padding: 0, margin: 0, duration: 0.3, ease: "power1.in", onComplete: () => {
+                meals[dayIndex].splice(mealIndex, 1);
+                localStorage.setItem('meals', JSON.stringify(meals));
+                renderDietPlan();
+            }});
+        } else {
+            console.error(`Attempted to remove meal from non-existent day or index: Day ${day}, Index ${mealIndex}`);
+            // Fallback if animation target not found or data issue
+            if (meals[dayIndex]) {
+                meals[dayIndex].splice(mealIndex, 1);
+                localStorage.setItem('meals', JSON.stringify(meals));
+                renderDietPlan();
+            }
+        }
+    }
+
+    function openCopyMealsModal(buttonElement) {
+        console.log('openCopyMealsModal called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const copyMealsModal = document.getElementById('copyMealsModal');
+        const copyFromDaySelect = document.getElementById('copyFromDay');
+        const copyToDaySelect = document.getElementById('copyToDay');
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+        if (!copyMealsModal || !copyFromDaySelect || !copyToDaySelect) {
+            console.error('One or more copy meals modal elements not found.');
+            return;
+        }
+
+        copyFromDaySelect.innerHTML = '<option value="">--Select Day--</option>' + 
+                                      days.map((day, index) => `<option value="${index}">${day}</option>`).join('');
+        copyToDaySelect.innerHTML = '<option value="">--Select Day--</option>' + 
+                                    days.map((day, index) => `<option value="${index}">${day}</option>`).join('');
+
+        copyMealsModal.classList.remove('hidden');
+        copyMealsModal.classList.add('active'); // Add active class for GSAP and display: flex
+        gsap.fromTo(copyMealsModal, { opacity: 0, scale: 0.9, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.5, ease: "power3.out" });
+    }
+
+    function performCopyMeals(buttonElement) {
+        console.log('performCopyMeals called', buttonElement);
+        animateButtonClick(buttonElement);
+
+        const fromDayIndex = parseInt(document.getElementById('copyFromDay').value);
+        const toDayIndex = parseInt(document.getElementById('copyToDay').value);
+        const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+        if (isNaN(fromDayIndex) || isNaN(toDayIndex) || fromDayIndex < 0 || fromDayIndex > 6 || toDayIndex < 0 || toDayIndex > 6) {
+            showError('Please select valid source and destination days!', 'modal-content');
+            return;
+        }
+        if (fromDayIndex === toDayIndex) {
+            showError('Source and destination days cannot be the same!', 'modal-content');
+            return;
+        }
+
+        let meals = JSON.parse(localStorage.getItem('meals')) || Array(7).fill().map(() => []);
+        // Initialize empty arrays for each day if they don't exist
+        for(let i=0; i<7; i++) {
+            if (!meals[i]) meals[i] = [];
+        }
+
+        // Deep copy meals from source to destination
+        meals[toDayIndex] = JSON.parse(JSON.stringify(meals[fromDayIndex]));
+        
+        localStorage.setItem('meals', JSON.stringify(meals));
+        closeModal('copyMealsModal');
+        renderDietPlan();
+        showError(`Meals copied from ${days[fromDayIndex]} to ${days[toDayIndex]}!`, 'diet-planner');
+    }
+
+  </script>
+</body>
+</html>
